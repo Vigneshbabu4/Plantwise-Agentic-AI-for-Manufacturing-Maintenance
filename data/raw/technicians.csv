@@ -1,0 +1,19 @@
+﻿technician_id,name,facility_id,skill,certification,valid_until,shift_start_ist,shift_end_ist,hourly_rate_inr,availability_as_of_dec20
+T001,Technician 1,PA,Motor,CERT-00,2027-04-04,08:00,16:00,350,Available
+T002,Technician 2,PA,CNC,CERT-01,2027-09-17,08:00,16:00,400,Assigned
+T003,Technician 3,PA,Motor,CERT-02,2027-07-14,08:00,16:00,450,Assigned
+T004,Technician 4,PA,CNC,CERT-03,2027-02-03,08:00,16:00,500,Assigned
+T005,Technician 5,PA,Motor,CERT-04,2027-04-06,08:00,16:00,550,Assigned
+T006,Technician 6,PA,CNC,CERT-05,2027-06-10,08:00,16:00,600,Assigned
+T007,Technician 7,PB,Hydraulic press,CERT-10,2027-02-12,08:00,16:00,350,Available
+T008,Technician 8,PB,Compressor,CERT-11,2027-04-21,08:00,16:00,400,Assigned
+T009,Technician 9,PB,Hydraulic press,CERT-12,2027-06-12,08:00,16:00,450,Assigned
+T010,Technician 10,PB,Compressor,CERT-13,2027-04-13,08:00,16:00,500,Assigned
+T011,Technician 11,PB,Hydraulic press,CERT-14,2027-01-31,08:00,16:00,550,Assigned
+T012,Technician 12,PB,Compressor,CERT-15,2027-03-24,08:00,16:00,600,Assigned
+T013,Technician 13,PC,Conveyor,CERT-20,2027-08-15,08:00,16:00,350,Assigned
+T014,Technician 14,PC,Pump,CERT-21,2027-02-01,08:00,16:00,400,Assigned
+T015,Technician 15,PC,Conveyor,CERT-22,2027-08-28,08:00,16:00,450,Assigned
+T016,Technician 16,PC,Pump,CERT-23,2027-02-07,08:00,16:00,500,Assigned
+T017,Technician 17,PC,Conveyor,CERT-24,2027-04-09,08:00,16:00,550,Assigned
+T018,Technician 18,PC,Pump,CERT-25,2027-09-15,08:00,16:00,600,Assigned

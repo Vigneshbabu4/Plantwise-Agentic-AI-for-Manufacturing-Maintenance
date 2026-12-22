@@ -1,0 +1,1 @@
+No manufacturer manuals provided. Do not treat classroom policies as technical operating limits.

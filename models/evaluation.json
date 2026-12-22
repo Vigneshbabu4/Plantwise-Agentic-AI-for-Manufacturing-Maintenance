@@ -1,0 +1,32 @@
+[
+  {
+    "model": "Logistic regression",
+    "train_rows": 1950,
+    "test_rows": 3120,
+    "positive_windows": 306,
+    "prevalence": 0.09807692307692308,
+    "average_precision": 0.10479387095338535,
+    "roc_auc": 0.5115900423187517
+  },
+  {
+    "model": "IsolationForest",
+    "train_rows": 1950,
+    "test_rows": 3120,
+    "roc_auc": 0.48928327549925443,
+    "average_precision": 0.09441146928571822
+  },
+  {
+    "model": "RandomForestClassifier",
+    "train_rows": 1950,
+    "test_rows": 3120,
+    "roc_auc": 0.496840029544156,
+    "average_precision": 0.09838365087786761
+  },
+  {
+    "model": "RandomForestRegressor",
+    "train_rows": 1950,
+    "test_rows": 3120,
+    "mae_hours": 1.0279767628205128,
+    "median_baseline_mae": 0.4169871794871795
+  }
+]

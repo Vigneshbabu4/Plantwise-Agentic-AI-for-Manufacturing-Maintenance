@@ -1,0 +1,31 @@
+﻿equipment_id,facility_id,equipment_type,model,manufacturer,installation_date,criticality,status
+M001,PA,Motor,MX200,Demo Works 1,2018-04-06,High,Running
+M002,PA,CNC,CN500,Demo Works 1,2024-11-08,Medium,Running
+M003,PB,Hydraulic press,HP300,Demo Works 2,2019-03-17,High,Running
+M004,PC,  Pump ,PM250,Demo Works 3,2022-08-21,Low,Running
+M005,PC,Conveyor,CV100,Demo Works 3,2022-02-08,Medium,Running
+M006,PB,Compressor,AC400,Demo Works 2,2023-10-24,High,Running
+M007,PA,Motor,MX200,Demo Works 1,2025-04-17,Medium,Running
+M008,PA,CNC,CN500,Demo Works 1,2019-10-31,High,Running
+M009,PB,Hydraulic press,HP300,Demo Works 2,2018-02-05,Low,Running
+M010,PC,Pump,PM250,Demo Works 3,2023-05-22,Medium,Running
+M011,PC,Conveyor,CV100,Demo Works 3,2019-11-01,High,Running
+M012,PB,Compressor,AC400,Demo Works 2,2019-09-16,Medium,Running
+M013,PA,Motor,MX200,Demo Works 1,2018-12-19,High,Running
+M014,PA,CNC,CN500,Demo Works 1,2022-03-24,Low,Running
+M015,PB,Hydraulic press,HP300,Demo Works 2,2022-06-03,Medium,Running
+M016,PC,Pump,PM250,Demo Works 3,2018-09-04,High,Running
+M017,PC,Conveyor,CV100,Demo Works 3,2024-06-06,Medium,Running
+M018,PB,Compressor,AC400,Demo Works 2,2023-11-27,High,Running
+M019,PA,Motor,MX200,Demo Works 1,2018-12-16,Low,Running
+M020,PA,CNC,CN500,Demo Works 1,2024-05-22,Medium,Running
+M021,PB,Hydraulic press,HP300,Demo Works 2,2022-04-07,High,Running
+M022,PC,Pump,PM250,Demo Works 3,2023-01-14,Medium,Running
+M023,PC,Conveyor,CV100,Demo Works 3,2025-07-25,High,Running
+M024,PB,COMPRESSOR,AC400,Demo Works 2,2020-03-29,Low,Running
+M025,PA,Motor,MX200,Demo Works 1,2021-01-02,Medium,Running
+M026,PA,CNC,CN500,Demo Works 1,2020-02-22,High,Running
+M027,PB,Hydraulic press,HP300,Demo Works 2,2018-11-28,Medium,Running
+M028,PC,Pump,PM250,Demo Works 3,2022-01-25,High,Running
+M029,PC,Conveyor,CV100,Demo Works 3,2019-01-01,Low,Running
+M030,PB,Compressor,AC400,Demo Works 2,2020-03-20,Medium,Running

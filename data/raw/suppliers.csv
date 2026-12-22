@@ -1,0 +1,13 @@
+﻿supplier_id,supplier_name,city,lead_time_days,reliability_pct,status
+SU01,Demo Industrial 01,Pune,3,96,Active
+SU02,Demo Industrial 02,Chennai,4,96,Active
+SU03,Demo Industrial 03,Hyderabad,5,90,Active
+SU04,Demo Industrial 04,Delhi,6,96,Active
+SU05,Demo Industrial 05,Pune,7,88,Active
+SU06,Demo Industrial 06,Chennai,8,82,Active
+SU07,Demo Industrial 07,Hyderabad,9,96,Active
+SU08,Demo Industrial 08,Delhi,10,92,Active
+SU09,Demo Industrial 09,Pune,11,87,Active
+SU10,Demo Industrial 10,Chennai,3,92,Active
+SU11,Demo Industrial 11,Hyderabad,4,83,Active
+SU12,Demo Industrial 12,Delhi,5,84,Active

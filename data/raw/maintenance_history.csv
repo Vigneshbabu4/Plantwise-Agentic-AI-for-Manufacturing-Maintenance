@@ -1,0 +1,301 @@
+﻿maintenance_id,equipment_id,start_time,end_time,maintenance_type,reported_fault,action_taken,replaced_part_id,technician_id,cost_inr,status
+MT000,M001,2026-06-24T08:00:00+05:30,2026-06-24T09:00:00+05:30,Inspection,Seal leakage,Inspected seal,,T001,350,Completed
+MT001,M001,2026-07-20T08:00:00+05:30,2026-07-20T12:00:00+05:30,Corrective,Loose mount,Replaced mount,SP006,T003,7050,Completed
+MT002,M001,2026-07-27T08:00:00+05:30,2026-07-27T13:00:00+05:30,Corrective,Misalignment,Replaced coupling,SP003,T001,7350,Completed
+MT003,M001,2026-08-16T08:00:00+05:30,2026-08-16T09:00:00+05:30,Inspection,Cooling fan noise,Inspected cooling fan,,T005,550,Completed
+MT004,M001,2026-09-02T08:00:00+05:30,2026-09-02T12:00:00+05:30,Corrective,unstable temperature signal ,Replaced temperature probe,SP002,T001,5100,Completed
+MT005,M001,2026-09-24T08:00:00+05:30,2026-09-24T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T003,450,Completed
+MT006,M001,2026-10-02T08:00:00+05:30,2026-10-02T11:00:00+05:30,Corrective,Unstable temperature signal,Replaced temperature probe,SP002,T005,5350,Completed
+MT007,M001,2026-10-28T08:00:00+05:30,2026-10-28T09:00:00+05:30,Inspection,Seal leakage,Inspected seal,,T005,550,Completed
+MT008,M001,2026-11-09T08:00:00+05:30,2026-11-09T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T005,550,Completed
+MT009,M001,2026-11-23T08:00:00+05:30,2026-11-23T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T001,350,Completed
+MT010,M002,2026-06-29T08:00:00+05:30,2026-06-29T09:00:00+05:30,Inspection,Unstable temperature signal,Inspected temperature probe,,T002,400,Completed
+MT011,M002,2026-07-13T08:00:00+05:30,2026-07-13T13:00:00+05:30,Corrective,Speed signal loss,Replaced speed sensor,SP025,T002,6450,Completed
+MT012,M002,2026-07-25T08:00:00+05:30,2026-07-25T09:00:00+05:30,Inspection,Speed signal loss,Inspected speed sensor,,T002,400,Completed
+MT013,M002,2026-08-18T08:00:00+05:30,2026-08-18T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T006,600,Completed
+MT014,M002,2026-08-28T08:00:00+05:30,2026-08-28T12:00:00+05:30,Corrective,Seal leakage,Replaced seal,SP023,T004,4050,Completed
+MT015,M002,2026-09-21T08:00:00+05:30,2026-09-21T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T004,500,Completed
+MT016,M002,2026-10-02T08:00:00+05:30,2026-10-02T12:00:00+05:30,Corrective,Seal leakage,Replaced seal,SP023,T004,4050,Completed
+MT017,M002,2026-10-20T08:00:00+05:30,2026-10-20T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T006,600,Completed
+MT018,M002,2026-11-06T08:00:00+05:30,2026-11-06T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T002,400,Completed
+MT019,M002,2026-11-24T08:00:00+05:30,2026-11-24T09:00:00+05:30,Inspection,Speed signal loss,Inspected speed sensor,,T002,400,Completed
+MT020,M003,2026-07-01T08:00:00+05:30,2026-07-01T09:00:00+05:30,Inspection,Unstable temperature signal,Inspected temperature probe,,T009,450,Completed
+MT021,M003,2026-07-18T08:00:00+05:30,2026-07-18T13:00:00+05:30,Corrective,Cooling fan noise,Replaced cooling fan,SP044,T009,3750,Completed
+MT022,M003,2026-08-03T08:00:00+05:30,2026-08-03T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T007,350,Completed
+MT023,M003,2026-08-18T08:00:00+05:30,2026-08-18T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T011,550,Completed
+MT024,M003,2026-09-09T08:00:00+05:30,2026-09-09T13:00:00+05:30,Corrective,Bearing noise,Replaced bearing,SP037,T011,4550,Completed
+MT025,M003,2026-09-19T08:00:00+05:30,2026-09-19T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T009,450,Completed
+MT026,M003,2026-10-12T08:00:00+05:30,2026-10-12T10:00:00+05:30,Corrective,Bearing noise,Replaced bearing,SP037,T007,2500,Completed
+MT027,M003,2026-11-26T08:00:00+05:30,2026-11-26T09:00:00+05:30,Inspection,Seal leakage,Inspected seal,,T007,350,Completed
+MT028,M003,2026-12-05T08:00:00+05:30,2026-12-05T09:00:00+05:30,Inspection,Seal leakage,Inspected seal,,T009,450,Completed
+MT029,M003,2026-12-15T08:00:00+05:30,2026-12-15T09:00:00+05:30,Inspection,Seal leakage,Inspected seal,,T007,350,Completed
+MT030,M004,2026-07-03T08:00:00+05:30,2026-07-03T09:00:00+05:30,Inspection,Speed signal loss,Inspected speed sensor,,T014,400,Completed
+MT031,M004,2026-07-19T08:00:00+05:30,2026-07-19T13:00:00+05:30,Corrective,Loose mount,Replaced mount,SP096,T014,2300,Completed
+MT032,M004,2026-08-06T08:00:00+05:30,2026-08-06T11:00:00+05:30,Corrective,Loose mount,Replaced mount,SP096,T018,2100,Completed
+MT033,M004,2026-08-15T08:00:00+05:30,2026-08-15T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T016,500,Completed
+MT034,M004,2026-09-03T08:00:00+05:30,2026-09-03T10:00:00+05:30,Corrective,Unstable temperature signal,Replaced temperature probe,SP092,T018,2150,Completed
+MT035,M004,2026-09-20T08:00:00+05:30,2026-09-20T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T018,600,Completed
+MT036,M004,2026-10-07T08:00:00+05:30,2026-10-07T13:00:00+05:30,Corrective,Misalignment,Replaced coupling,SP093,T018,8100,Completed
+MT037,M004,2026-10-22T08:00:00+05:30,2026-10-22T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T014,400,Completed
+MT038,M004,2026-11-09T08:00:00+05:30,2026-11-09T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T014,400,Completed
+MT039,M004,2026-11-29T08:00:00+05:30,2026-11-29T09:00:00+05:30,Inspection,Cooling fan noise,Inspected cooling fan,,T014,400,Completed
+MT040,M005,2026-06-22T08:00:00+05:30,2026-06-22T09:00:00+05:30,Inspection,Seal leakage,Inspected seal,,T017,550,Completed
+MT041,M005,2026-07-15T08:00:00+05:30,2026-07-15T11:00:00+05:30,Corrective,Loose mount,Replaced mount,SP078,T015,1650,Completed
+MT042,M005,2026-07-27T08:00:00+05:30,2026-07-27T09:00:00+05:30,Inspection,Cooling fan noise,Inspected cooling fan,,T015,450,Completed
+MT043,M005,2026-08-19T08:00:00+05:30,2026-08-19T09:00:00+05:30,Inspection,Unstable temperature signal,Inspected temperature probe,,T017,550,Completed
+MT044,M005,2026-09-09T08:00:00+05:30,2026-09-09T12:00:00+05:30,Corrective,Speed signal loss,Replaced speed sensor,SP079,T015,5600,Completed
+MT045,M005,2026-09-24T08:00:00+05:30,2026-09-24T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T015,450,Completed
+MT046,M005,2026-10-09T08:00:00+05:30,2026-10-09T14:00:00+05:30,Corrective,Loose mount,Replaced mount,SP078,T015,3000,Completed
+MT047,M005,2026-10-26T08:00:00+05:30,2026-10-26T09:00:00+05:30,Inspection,Seal leakage,Inspected seal,,T015,450,Completed
+MT048,M005,2026-11-07T08:00:00+05:30,2026-11-07T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T015,450,Completed
+MT049,M005,2026-11-26T08:00:00+05:30,2026-11-26T09:00:00+05:30,Inspection,Seal leakage,Inspected seal,,T017,550,Completed
+MT050,M006,2026-06-26T08:00:00+05:30,2026-06-26T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T008,400,Completed
+MT051,M006,2026-07-17T08:00:00+05:30,2026-07-17T11:00:00+05:30,Corrective,Misalignment,Replaced coupling,SP057,T008,4650,Completed
+MT052,M006,2026-08-05T08:00:00+05:30,2026-08-05T09:00:00+05:30,Inspection,Seal leakage,Inspected seal,,T008,400,Completed
+MT053,M006,2026-08-18T08:00:00+05:30,2026-08-18T09:00:00+05:30,Inspection,Cooling fan noise,Inspected cooling fan,,T012,600,Completed
+MT054,M006,2026-08-28T08:00:00+05:30,2026-08-28T13:00:00+05:30,Corrective,Cooling fan noise,Replaced cooling fan,SP062,T010,2900,Completed
+MT055,M006,2026-09-18T08:00:00+05:30,2026-09-18T09:00:00+05:30,Inspection,Seal leakage,Inspected seal,,T012,600,Completed
+MT056,M006,2026-10-05T08:00:00+05:30,2026-10-05T12:00:00+05:30,Corrective,Bearing noise,Replaced bearing,SP055,T010,6150,Completed
+MT057,M006,2026-10-25T08:00:00+05:30,2026-10-25T09:00:00+05:30,Inspection,Seal leakage,Inspected seal,,T012,600,Completed
+MT058,M006,2026-11-09T08:00:00+05:30,2026-11-09T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T010,500,Completed
+MT059,M006,2026-11-23T08:00:00+05:30,2026-11-23T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T008,400,Completed
+MT060,M007,2026-07-02T08:00:00+05:30,2026-07-02T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T005,550,Completed
+MT061,M007,2026-07-15T08:00:00+05:30,2026-07-15T12:00:00+05:30,Corrective,Speed signal loss,Replaced speed sensor,SP007,T001,6200,Completed
+MT062,M007,2026-07-29T08:00:00+05:30,2026-07-29T13:00:00+05:30,Corrective,Belt wear,Replaced drive belt,SP004,T001,7550,Completed
+MT063,M007,2026-08-18T08:00:00+05:30,2026-08-18T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T001,350,Completed
+MT064,M007,2026-08-29T08:00:00+05:30,2026-08-29T12:00:00+05:30,Corrective,Bearing noise,Replaced bearing,SP001,T005,4550,Completed
+MT065,M007,2026-09-19T08:00:00+05:30,2026-09-19T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T005,550,Completed
+MT066,M007,2026-10-01T08:00:00+05:30,2026-10-01T12:00:00+05:30,Corrective,Unstable temperature signal,Replaced temperature probe,SP002,T005,5900,Completed
+MT067,M007,2026-10-29T08:00:00+05:30,2026-10-29T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T005,550,Completed
+MT068,M007,2026-11-08T08:00:00+05:30,2026-11-08T09:00:00+05:30,Inspection,Speed signal loss,Inspected speed sensor,,T001,350,Completed
+MT069,M007,2026-11-24T08:00:00+05:30,2026-11-24T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T005,550,Completed
+MT070,M008,2026-06-22T08:00:00+05:30,2026-06-22T09:00:00+05:30,Inspection,Cooling fan noise,Inspected cooling fan,,T006,600,Completed
+MT071,M008,2026-07-11T08:00:00+05:30,2026-07-11T13:00:00+05:30,Corrective,Cooling fan noise,Replaced cooling fan,SP026,T002,2950,Completed
+MT072,M008,2026-07-26T08:00:00+05:30,2026-07-26T09:00:00+05:30,Inspection,Unstable temperature signal,Inspected temperature probe,,T006,600,Completed
+MT073,M008,2026-08-18T08:00:00+05:30,2026-08-18T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T002,400,Completed
+MT074,M008,2026-09-02T08:00:00+05:30,2026-09-02T13:00:00+05:30,Corrective,Cooling fan noise,Replaced cooling fan,SP026,T004,3450,Completed
+MT075,M008,2026-09-17T08:00:00+05:30,2026-09-17T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T004,500,Completed
+MT076,M008,2026-10-05T08:00:00+05:30,2026-10-05T12:00:00+05:30,Corrective,Misalignment,Replaced coupling,SP021,T002,4800,Completed
+MT077,M008,2026-10-26T08:00:00+05:30,2026-10-26T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T006,600,Completed
+MT078,M008,2026-11-11T08:00:00+05:30,2026-11-11T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T006,600,Completed
+MT079,M008,2026-12-01T08:00:00+05:30,2026-12-01T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T006,600,Completed
+MT080,M009,2026-06-21T08:00:00+05:30,2026-06-21T09:00:00+05:30,Inspection,Unstable temperature signal,Inspected temperature probe,,T011,550,Completed
+MT081,M009,2026-07-19T08:00:00+05:30,2026-07-19T14:00:00+05:30,Corrective,Belt wear,Replaced drive belt,SP040,T007,7450,Completed
+MT082,M009,2026-07-27T08:00:00+05:30,2026-07-27T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T009,450,Completed
+MT083,M009,2026-08-20T08:00:00+05:30,2026-08-20T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T009,450,Completed
+MT084,M009,2026-09-06T08:00:00+05:30,2026-09-06T10:00:00+05:30,Corrective,Speed signal loss,Replaced speed sensor,SP043,T011,2250,Completed
+MT085,M009,2026-09-15T08:00:00+05:30,2026-09-15T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T009,450,Completed
+MT086,M009,2026-10-03T08:00:00+05:30,2026-10-03T12:00:00+05:30,Corrective,Bearing noise,Replaced bearing,SP037,T011,4000,Completed
+MT087,M009,2026-10-30T08:00:00+05:30,2026-10-30T09:00:00+05:30,Inspection,Unstable temperature signal,Inspected temperature probe,,T007,350,Completed
+MT088,M009,2026-11-14T08:00:00+05:30,2026-11-14T09:00:00+05:30,Inspection,Cooling fan noise,Inspected cooling fan,,T007,350,Completed
+MT089,M009,2026-11-28T08:00:00+05:30,2026-11-28T09:00:00+05:30,Inspection,Speed signal loss,Inspected speed sensor,,T009,450,Completed
+MT090,M010,2026-06-28T08:00:00+05:30,2026-06-28T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T014,400,Completed
+MT091,M010,2026-07-14T08:00:00+05:30,2026-07-14T13:00:00+05:30,Corrective,  Bearing noise ,Replaced bearing,SP091,T018,4550,Completed
+MT092,M010,2026-07-27T08:00:00+05:30,2026-07-27T12:00:00+05:30,Corrective,Seal leakage,Replaced seal,SP095,T016,2250,Completed
+MT093,M010,2026-08-19T08:00:00+05:30,2026-08-19T09:00:00+05:30,Inspection,Cooling fan noise,Inspected cooling fan,,T014,400,Completed
+MT094,M010,2026-08-31T08:00:00+05:30,2026-08-31T13:00:00+05:30,Corrective,Seal leakage,Replaced seal,SP095,T014,2250,Completed
+MT095,M010,2026-09-19T08:00:00+05:30,2026-09-19T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T014,400,Completed
+MT096,M010,2026-10-03T08:00:00+05:30,2026-10-03T12:00:00+05:30,Corrective,Unstable temperature signal,Replaced temperature probe,SP092,T018,3350,Completed
+MT097,M010,2026-10-26T08:00:00+05:30,2026-10-26T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T016,500,Completed
+MT098,M010,2026-11-15T08:00:00+05:30,2026-11-15T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T016,500,Completed
+MT099,M010,2026-11-23T08:00:00+05:30,2026-11-23T09:00:00+05:30,Inspection,Speed signal loss,Inspected speed sensor,,T018,600,Completed
+MT100,M011,2026-07-02T08:00:00+05:30,2026-07-02T09:00:00+05:30,Inspection,Seal leakage,Inspected seal,,T015,450,Completed
+MT101,M011,2026-07-09T08:00:00+05:30,2026-07-09T13:00:00+05:30,Corrective,Belt wear,Replaced drive belt,SP076,T015,5200,Completed
+MT102,M011,2026-08-02T08:00:00+05:30,2026-08-02T09:00:00+05:30,Inspection,Cooling fan noise,Inspected cooling fan,,T013,350,Completed
+MT103,M011,2026-08-11T08:00:00+05:30,2026-08-11T09:00:00+05:30,Inspection,Cooling fan noise,Inspected cooling fan,,T017,550,Completed
+MT104,M011,2026-09-04T08:00:00+05:30,2026-09-04T12:00:00+05:30,Corrective,Bearing noise,Replaced bearing,SP073,T015,4950,Completed
+MT105,M011,2026-09-23T08:00:00+05:30,2026-09-23T09:00:00+05:30,Inspection,Unstable temperature signal,Inspected temperature probe,,T017,550,Completed
+MT106,M011,2026-10-11T08:00:00+05:30,2026-10-11T14:00:00+05:30,Corrective,Bearing noise,Replaced bearing,SP073,T013,5250,Completed
+MT107,M011,2026-10-29T08:00:00+05:30,2026-10-29T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T015,450,Completed
+MT108,M011,2026-11-08T08:00:00+05:30,2026-11-08T09:00:00+05:30,Inspection,Unstable temperature signal,Inspected temperature probe,,T015,450,Completed
+MT109,M011,2026-11-29T08:00:00+05:30,2026-11-29T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T015,450,Completed
+MT110,M012,2026-06-25T08:00:00+05:30,2026-06-25T09:00:00+05:30,Inspection,Unstable temperature signal,Inspected temperature probe,,T010,500,Completed
+MT111,M012,2026-07-19T08:00:00+05:30,2026-07-19T13:00:00+05:30,Corrective,Cooling fan noise,Replaced cooling fan,SP062,T008,2400,Completed
+MT112,M012,2026-07-30T08:00:00+05:30,2026-07-30T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T010,500,Completed
+MT113,M012,2026-08-18T08:00:00+05:30,2026-08-18T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T008,400,Completed
+MT114,M012,2026-08-31T08:00:00+05:30,2026-08-31T10:00:00+05:30,Corrective,Loose mount,Replaced mount,SP060,T010,1550,Completed
+MT115,M012,2026-09-22T08:00:00+05:30,2026-09-22T09:00:00+05:30,Inspection,Unstable temperature signal,Inspected temperature probe,,T010,500,Completed
+MT116,M012,2026-10-11T08:00:00+05:30,2026-10-11T10:00:00+05:30,Corrective,Cooling fan noise,Replaced cooling fan,SP062,T010,1400,Completed
+MT117,M012,2026-10-28T08:00:00+05:30,2026-10-28T09:00:00+05:30,Inspection,Unstable temperature signal,Inspected temperature probe,,T008,400,Completed
+MT118,M012,2026-11-07T08:00:00+05:30,2026-11-07T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T008,400,Completed
+MT119,M012,2026-11-29T08:00:00+05:30,2026-11-29T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T008,400,Completed
+MT120,M013,2026-06-26T08:00:00+05:30,2026-06-26T09:00:00+05:30,Inspection,Speed signal loss,Inspected speed sensor,,T003,450,Completed
+MT121,M013,2026-07-11T08:00:00+05:30,2026-07-11T10:00:00+05:30,Corrective,Speed signal loss,Replaced speed sensor,SP007,T005,5900,Completed
+MT122,M013,2026-08-04T08:00:00+05:30,2026-08-04T13:00:00+05:30,Corrective,Misalignment,Replaced coupling,SP003,T003,7850,Completed
+MT123,M013,2026-08-15T08:00:00+05:30,2026-08-15T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T003,450,Completed
+MT124,M013,2026-09-09T08:00:00+05:30,2026-09-09T14:00:00+05:30,Corrective,Belt wear,Replaced drive belt,SP004,T003,8500,Completed
+MT125,M013,2026-09-19T08:00:00+05:30,2026-09-19T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T001,350,Completed
+MT126,M013,2026-10-09T08:00:00+05:30,2026-10-09T12:00:00+05:30,Corrective,Cooling fan noise,Replaced cooling fan,SP008,T001,6050,Completed
+MT127,M013,2026-10-26T08:00:00+05:30,2026-10-26T09:00:00+05:30,Inspection,Cooling fan noise,Inspected cooling fan,,T005,550,Completed
+MT128,M013,2026-11-16T08:00:00+05:30,2026-11-16T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T005,550,Completed
+MT129,M013,2026-11-30T08:00:00+05:30,2026-11-30T09:00:00+05:30,Inspection,Misalignment  ,Inspected coupling,,T001,350,Completed
+MT130,M014,2026-06-29T08:00:00+05:30,2026-06-29T09:00:00+05:30,Inspection,MISALIGNMENT,Inspected coupling,,T006,600,Completed
+MT131,M014,2026-07-15T08:00:00+05:30,2026-07-15T11:00:00+05:30,Corrective,Belt wear,Replaced drive belt,SP022,T004,2750,Completed
+MT132,M014,2026-08-04T08:00:00+05:30,2026-08-04T09:00:00+05:30,Inspection,Seal leakage,Inspected seal,,T002,400,Completed
+MT133,M014,2026-08-23T08:00:00+05:30,2026-08-23T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T006,600,Completed
+MT134,M014,2026-09-05T08:00:00+05:30,2026-09-05T10:00:00+05:30,Corrective,Cooling fan noise,Replaced cooling fan,SP026,T004,1950,Completed
+MT135,M014,2026-09-17T08:00:00+05:30,2026-09-17T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T006,600,Completed
+MT136,M014,2026-10-06T08:00:00+05:30,2026-10-06T13:00:00+05:30,Corrective,Misalignment,Replaced coupling,SP021,T004,5700,Completed
+MT137,M014,2026-10-28T08:00:00+05:30,2026-10-28T09:00:00+05:30,Inspection,Unstable temperature signal,Inspected temperature probe,,T004,500,Completed
+MT138,M014,2026-11-06T08:00:00+05:30,2026-11-06T09:00:00+05:30,Inspection,Cooling fan noise,Inspected cooling fan,,T004,500,Completed
+MT139,M014,2026-11-28T08:00:00+05:30,2026-11-28T09:00:00+05:30,Inspection,Cooling fan noise,Inspected cooling fan,,T004,500,Completed
+MT140,M015,2026-06-28T08:00:00+05:30,2026-06-28T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T007,350,Completed
+MT141,M015,2026-07-20T08:00:00+05:30,2026-07-20T12:00:00+05:30,Corrective,Seal leakage,Replaced seal,SP041,T009,4150,Completed
+MT142,M015,2026-07-26T08:00:00+05:30,2026-07-26T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T007,350,Completed
+MT143,M015,2026-08-21T08:00:00+05:30,2026-08-21T09:00:00+05:30,Inspection,Unstable temperature signal,Inspected temperature probe,,T011,550,Completed
+MT144,M015,2026-09-04T08:00:00+05:30,2026-09-04T13:00:00+05:30,Corrective,Loose mount,Replaced mount,SP042,T007,6900,Completed
+MT145,M015,2026-09-15T08:00:00+05:30,2026-09-15T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T011,550,Completed
+MT146,M015,2026-10-07T08:00:00+05:30,2026-10-07T13:00:00+05:30,Corrective,Bearing noise,Replaced bearing,SP037,T011,4550,Completed
+MT147,M015,2026-10-21T08:00:00+05:30,2026-10-21T09:00:00+05:30,Inspection,Speed signal loss,Inspected speed sensor,,T011,550,Completed
+MT148,M015,2026-11-16T08:00:00+05:30,2026-11-16T09:00:00+05:30,Inspection,Speed signal loss,Inspected speed sensor,,T007,350,Completed
+MT149,M015,2026-11-25T08:00:00+05:30,2026-11-25T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T009,450,Completed
+MT150,M016,2026-06-25T08:00:00+05:30,2026-06-25T09:00:00+05:30,Inspection,Speed signal loss,Inspected speed sensor,,T016,500,Completed
+MT151,M016,2026-07-14T08:00:00+05:30,2026-07-14T12:00:00+05:30,Corrective,Cooling   fan   noise  ,Replaced cooling fan,SP098,T016,6300,Completed
+MT152,M016,2026-08-01T08:00:00+05:30,2026-08-01T12:00:00+05:30,Corrective,Belt wear,Replaced drive belt,SP094,T016,2700,Completed
+MT153,M016,2026-08-11T08:00:00+05:30,2026-08-11T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T014,400,Completed
+MT154,M016,2026-09-09T08:00:00+05:30,2026-09-09T14:00:00+05:30,Corrective,Loose mount,Replaced mount,SP096,T016,3300,Completed
+MT155,M016,2026-09-19T08:00:00+05:30,2026-09-19T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T018,600,Completed
+MT156,M016,2026-10-01T08:00:00+05:30,2026-10-01T10:00:00+05:30,Corrective,Speed signal loss,Replaced speed sensor,SP097,T016,3850,Completed
+MT157,M016,2026-10-27T08:00:00+05:30,2026-10-27T09:00:00+05:30,Inspection,Unstable temperature signal,Inspected temperature probe,,T016,500,Completed
+MT158,M016,2026-11-09T08:00:00+05:30,2026-11-09T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T016,500,Completed
+MT159,M016,2026-11-26T08:00:00+05:30,2026-11-26T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T016,500,Completed
+MT160,M017,2026-06-23T08:00:00+05:30,2026-06-23T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T015,450,Completed
+MT161,M017,2026-07-17T08:00:00+05:30,2026-07-17T10:00:00+05:30,Corrective,Seal leakage,Replaced seal,SP077,T015,7000,Completed
+MT162,M017,2026-08-03T08:00:00+05:30,2026-08-03T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T013,350,Completed
+MT163,M017,2026-08-11T08:00:00+05:30,2026-08-11T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T013,350,Completed
+MT164,M017,2026-09-05T08:00:00+05:30,2026-09-05T14:00:00+05:30,Corrective,Loose mount,Replaced mount,SP078,T015,3000,Completed
+MT165,M017,2026-09-21T08:00:00+05:30,2026-09-21T09:00:00+05:30,Inspection,Unstable temperature signal,Inspected temperature probe,,T015,450,Completed
+MT166,M017,2026-10-08T08:00:00+05:30,2026-10-08T12:00:00+05:30,Corrective,Loose mount,Replaced mount,SP078,T017,2500,Completed
+MT167,M017,2026-10-28T08:00:00+05:30,2026-10-28T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T013,350,Completed
+MT168,M017,2026-11-12T08:00:00+05:30,2026-11-12T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T015,450,Completed
+MT169,M017,2026-12-02T08:00:00+05:30,2026-12-02T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T015,450,Completed
+MT170,M018,2026-06-28T08:00:00+05:30,2026-06-28T09:00:00+05:30,Inspection,Seal leakage,Inspected seal,,T010,500,Completed
+MT171,M018,2026-07-16T08:00:00+05:30,2026-07-16T13:00:00+05:30,Corrective,Loose mount,Replaced mount,SP060,T012,3550,Completed
+MT172,M018,2026-07-31T08:00:00+05:30,2026-07-31T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T010,500,Completed
+MT173,M018,2026-08-20T08:00:00+05:30,2026-08-20T09:00:00+05:30,Inspection,SEAL LEAKAGE,Inspected seal,,T008,400,Completed
+MT174,M018,2026-09-08T08:00:00+05:30,2026-09-08T14:00:00+05:30,Corrective,Belt wear,Replaced drive belt,SP058,T010,5600,Completed
+MT175,M018,2026-09-15T08:00:00+05:30,2026-09-15T09:00:00+05:30,Inspection,Cooling fan noise,Inspected cooling fan,,T008,400,Completed
+MT176,M018,2026-10-02T08:00:00+05:30,2026-10-02T13:00:00+05:30,Corrective,Seal leakage,Replaced seal,SP059,T012,5550,Completed
+MT177,M018,2026-10-20T08:00:00+05:30,2026-10-20T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T012,600,Completed
+MT178,M018,2026-11-16T08:00:00+05:30,2026-11-16T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T012,600,Completed
+MT179,M018,2026-11-29T08:00:00+05:30,2026-11-29T09:00:00+05:30,Inspection,Cooling fan noise,Inspected cooling fan,,T010,500,Completed
+MT180,M019,2026-06-25T08:00:00+05:30,2026-06-25T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T001,350,Completed
+MT181,M019,2026-07-14T08:00:00+05:30,2026-07-14T11:00:00+05:30,Corrective,Misalignment,Replaced coupling,SP003,T005,7250,Completed
+MT182,M019,2026-07-25T08:00:00+05:30,2026-07-25T10:00:00+05:30,Corrective,Misalignment,Replaced coupling,SP003,T003,6500,Completed
+MT183,M019,2026-08-22T08:00:00+05:30,2026-08-22T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T001,350,Completed
+MT184,M019,2026-09-08T08:00:00+05:30,2026-09-08T13:00:00+05:30,Corrective,Bearing noise,Replaced bearing,SP001,T003,4600,Completed
+MT185,M019,2026-09-22T08:00:00+05:30,2026-09-22T09:00:00+05:30,Inspection,Unstable temperature signal,Inspected temperature probe,,T005,550,Completed
+MT186,M019,2026-10-04T08:00:00+05:30,2026-10-04T13:00:00+05:30,Corrective,Cooling fan noise,Replaced cooling fan,SP008,T003,6900,Completed
+MT187,M019,2026-10-20T08:00:00+05:30,2026-10-20T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T003,450,Completed
+MT188,M019,2026-11-16T08:00:00+05:30,2026-11-16T09:00:00+05:30,Inspection,Unstable temperature signal,Inspected temperature probe,,T001,350,Completed
+MT189,M019,2026-11-26T08:00:00+05:30,2026-11-26T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T001,350,Completed
+MT190,M020,2026-06-22T08:00:00+05:30,2026-06-22T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T004,500,Completed
+MT191,M020,2026-07-12T08:00:00+05:30,2026-07-12T12:00:00+05:30,Corrective,Unstable temperature signal,Replaced temperature probe,SP020,T002,3700,Completed
+MT192,M020,2026-07-31T08:00:00+05:30,2026-07-31T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T004,500,Completed
+MT193,M020,2026-08-20T08:00:00+05:30,2026-08-20T09:00:00+05:30,Inspection,Seal leakage,Inspected seal,,T002,400,Completed
+MT194,M020,2026-09-06T08:00:00+05:30,2026-09-06T11:00:00+05:30,Corrective,Unstable temperature signal,Replaced temperature probe,SP020,T004,3600,Completed
+MT195,M020,2026-09-15T08:00:00+05:30,2026-09-15T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T002,400,Completed
+MT196,M020,2026-10-05T08:00:00+05:30,2026-10-05T12:00:00+05:30,Corrective,Seal leakage,Replaced seal,SP023,T006,4450,Completed
+MT197,M020,2026-10-24T08:00:00+05:30,2026-10-24T09:00:00+05:30,Inspection,Seal leakage,Inspected seal,,T004,500,Completed
+MT198,M020,2026-11-11T08:00:00+05:30,2026-11-11T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T002,400,Completed
+MT199,M020,2026-11-26T08:00:00+05:30,2026-11-26T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T002,400,Completed
+MT200,M021,2026-06-27T08:00:00+05:30,2026-06-27T09:00:00+05:30,Inspection,Speed signal loss,Inspected speed sensor,,T007,350,Completed
+MT201,M021,2026-07-08T08:00:00+05:30,2026-07-08T13:00:00+05:30,Corrective,Belt wear,Replaced drive belt,SP040,T011,8100,Completed
+MT202,M021,2026-07-26T08:00:00+05:30,2026-07-26T09:00:00+05:30,Inspection,Unstable temperature signal,Inspected temperature probe,,T011,550,Completed
+MT203,M021,2026-08-11T08:00:00+05:30,2026-08-11T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T007,350,Completed
+MT204,M021,2026-09-03T08:00:00+05:30,2026-09-03T11:00:00+05:30,Corrective,Loose mount,Replaced mount,SP042,T007,6200,Completed
+MT205,M021,2026-09-17T08:00:00+05:30,2026-09-17T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T007,350,Completed
+MT206,M021,2026-10-02T08:00:00+05:30,2026-10-02T11:00:00+05:30,Corrective,Seal leakage,Replaced seal,SP041,T007,3400,Completed
+MT207,M021,2026-10-24T08:00:00+05:30,2026-10-24T09:00:00+05:30,Inspection,Cooling fan noise,Inspected cooling fan,,T011,550,Completed
+MT208,M021,2026-11-05T08:00:00+05:30,2026-11-05T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T007,350,Completed
+MT209,M021,2026-11-23T08:00:00+05:30,2026-11-23T09:00:00+05:30,Inspection,Cooling fan noise,Inspected cooling fan,,T007,350,Completed
+MT210,M022,2026-06-29T08:00:00+05:30,2026-06-29T09:00:00+05:30,Inspection,Seal leakage,Inspected seal,,T016,500,Completed
+MT211,M022,2026-07-17T08:00:00+05:30,2026-07-17T11:00:00+05:30,Corrective,Loose mount,Replaced mount,SP096,T016,1800,Completed
+MT212,M022,2026-07-28T08:00:00+05:30,2026-07-28T11:00:00+05:30,Corrective,Seal leakage,Replaced seal,SP095,T016,1750,Completed
+MT213,M022,2026-08-15T08:00:00+05:30,2026-08-15T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T018,600,Completed
+MT214,M022,2026-08-29T08:00:00+05:30,2026-08-29T12:00:00+05:30,Corrective,Misalignment,Replaced coupling,SP093,T018,7500,Completed
+MT215,M022,2026-09-25T08:00:00+05:30,2026-09-25T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T014,400,Completed
+MT216,M022,2026-10-06T08:00:00+05:30,2026-10-06T14:00:00+05:30,Corrective,Speed signal loss,Replaced speed sensor,SP097,T014,5250,Completed
+MT217,M022,2026-10-20T08:00:00+05:30,2026-10-20T09:00:00+05:30,Inspection,Unstable temperature signal,Inspected temperature probe,,T016,500,Completed
+MT218,M022,2026-11-11T08:00:00+05:30,2026-11-11T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T014,400,Completed
+MT219,M022,2026-11-29T08:00:00+05:30,2026-11-29T09:00:00+05:30,Inspection,Unstable temperature signal,Inspected temperature probe,,T018,600,Completed
+MT220,M023,2026-06-22T08:00:00+05:30,2026-06-22T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T013,350,Completed
+MT221,M023,2026-07-14T08:00:00+05:30,2026-07-14T13:00:00+05:30,Corrective,Loose mount,Replaced mount,SP078,T017,3050,Completed
+MT222,M023,2026-07-27T08:00:00+05:30,2026-07-27T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T017,550,Completed
+MT223,M023,2026-08-20T08:00:00+05:30,2026-08-20T09:00:00+05:30,Inspection,Seal leakage,Inspected seal,,T017,550,Completed
+MT224,M023,2026-09-05T08:00:00+05:30,2026-09-05T11:00:00+05:30,Corrective,  Belt wear ,Replaced drive belt,SP076,T013,4000,Completed
+MT225,M023,2026-09-24T08:00:00+05:30,2026-09-24T09:00:00+05:30,Inspection,Unstable temperature signal,Inspected temperature probe,,T017,550,Completed
+MT226,M023,2026-10-07T08:00:00+05:30,2026-10-07T13:00:00+05:30,Corrective,Belt wear,Replaced drive belt,SP076,T015,5200,Completed
+MT227,M023,2026-10-23T08:00:00+05:30,2026-10-23T09:00:00+05:30,Inspection,Speed signal loss,Inspected speed sensor,,T015,450,Completed
+MT228,M023,2026-11-12T08:00:00+05:30,2026-11-12T09:00:00+05:30,Inspection,Cooling fan noise,Inspected cooling fan,,T013,350,Completed
+MT229,M023,2026-11-24T08:00:00+05:30,2026-11-24T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T013,350,Completed
+MT230,M024,2026-07-02T08:00:00+05:30,2026-07-02T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T008,400,Completed
+MT231,M024,2026-07-12T08:00:00+05:30,2026-07-12T14:00:00+05:30,Corrective,Speed signal loss,Replaced speed sensor,SP061,T012,9800,Completed
+MT232,M024,2026-07-27T08:00:00+05:30,2026-07-27T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T012,600,Completed
+MT233,M024,2026-08-14T08:00:00+05:30,2026-08-14T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T010,500,Completed
+MT234,M024,2026-09-04T08:00:00+05:30,2026-09-04T14:00:00+05:30,Corrective,Misalignment,Replaced coupling,SP057,T008,5850,Completed
+MT235,M024,2026-09-23T08:00:00+05:30,2026-09-23T09:00:00+05:30,Inspection,Seal leakage,Inspected seal,,T008,400,Completed
+MT236,M024,2026-10-05T08:00:00+05:30,2026-10-05T14:00:00+05:30,Corrective,Cooling fan noise,Replaced cooling fan,SP062,T012,4000,Completed
+MT237,M024,2026-10-26T08:00:00+05:30,2026-10-26T09:00:00+05:30,Inspection,Seal leakage,Inspected seal,,T012,600,Completed
+MT238,M024,2026-11-10T08:00:00+05:30,2026-11-10T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T010,500,Completed
+MT239,M024,2026-12-03T08:00:00+05:30,2026-12-03T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T012,600,Completed
+MT240,M025,2026-06-27T08:00:00+05:30,2026-06-27T09:00:00+05:30,Inspection,Seal leakage,Inspected seal,,T003,450,Completed
+MT241,M025,2026-07-12T08:00:00+05:30,2026-07-12T12:00:00+05:30,Corrective,Speed signal loss,Replaced speed sensor,SP007,T003,6600,Completed
+MT242,M025,2026-07-25T08:00:00+05:30,2026-07-25T11:00:00+05:30,Corrective,Speed signal loss,Replaced speed sensor,SP007,T001,5850,Completed
+MT243,M025,2026-08-11T08:00:00+05:30,2026-08-11T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T001,350,Completed
+MT244,M025,2026-08-31T08:00:00+05:30,2026-08-31T13:00:00+05:30,Corrective,Misalignment,Replaced coupling,SP003,T005,8350,Completed
+MT245,M025,2026-09-21T08:00:00+05:30,2026-09-21T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T003,450,Completed
+MT246,M025,2026-10-02T08:00:00+05:30,2026-10-02T10:00:00+05:30,Corrective,Speed signal loss,Replaced speed sensor,SP007,T003,5700,Completed
+MT247,M025,2026-10-19T08:00:00+05:30,2026-10-19T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T001,350,Completed
+MT248,M025,2026-11-05T08:00:00+05:30,2026-11-05T09:00:00+05:30,Inspection,Seal leakage,Inspected seal,,T005,550,Completed
+MT249,M025,2026-11-23T08:00:00+05:30,2026-11-23T09:00:00+05:30,Inspection,Unstable temperature signal,Inspected temperature probe,,T005,550,Completed
+MT250,M026,2026-07-02T08:00:00+05:30,2026-07-02T09:00:00+05:30,Inspection,UNSTABLE TEMPERATURE SIGNAL,Inspected temperature probe,,T002,400,Completed
+MT251,M026,2026-07-16T08:00:00+05:30,2026-07-16T12:00:00+05:30,Corrective,Misalignment,Replaced coupling,SP021,T004,5200,Completed
+MT252,M026,2026-07-28T08:00:00+05:30,2026-07-28T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T004,500,Completed
+MT253,M026,2026-08-22T08:00:00+05:30,2026-08-22T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T002,400,Completed
+MT254,M026,2026-09-08T08:00:00+05:30,2026-09-08T10:00:00+05:30,Corrective,Speed signal loss,Replaced speed sensor,SP025,T006,5650,Completed
+MT255,M026,2026-09-21T08:00:00+05:30,2026-09-21T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T006,600,Completed
+MT256,M026,2026-10-04T08:00:00+05:30,2026-10-04T13:00:00+05:30,Corrective,Loose mount,Replaced mount,SP024,T006,3300,Completed
+MT257,M026,2026-10-28T08:00:00+05:30,2026-10-28T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T006,600,Completed
+MT258,M026,2026-11-15T08:00:00+05:30,2026-11-15T09:00:00+05:30,Inspection,Bearing noise,Inspected bearing,,T004,500,Completed
+MT259,M026,2026-11-22T08:00:00+05:30,2026-11-22T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T002,400,Completed
+MT260,M027,2026-06-28T08:00:00+05:30,2026-06-28T09:00:00+05:30,Inspection,Cooling fan noise,Inspected cooling fan,,T009,450,Completed
+MT261,M027,2026-07-12T08:00:00+05:30,2026-07-12T14:00:00+05:30,Corrective,  Bearing noise ,Replaced bearing,SP037,T011,5100,Completed
+MT262,M027,2026-08-06T08:00:00+05:30,2026-08-06T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T007,350,Completed
+MT263,M027,2026-08-23T08:00:00+05:30,2026-08-23T09:00:00+05:30,Inspection,Unstable temperature signal,Inspected temperature probe,,T011,550,Completed
+MT264,M027,2026-08-28T08:00:00+05:30,2026-08-28T11:00:00+05:30,Corrective,speed signal loss ,Replaced speed sensor,SP043,T011,2800,Completed
+MT265,M027,2026-09-23T08:00:00+05:30,2026-09-23T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T011,550,Completed
+MT266,M027,2026-10-05T08:00:00+05:30,2026-10-05T14:00:00+05:30,Corrective,Belt wear,Replaced drive belt,SP040,T007,7450,Completed
+MT267,M027,2026-10-27T08:00:00+05:30,2026-10-27T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T009,450,Completed
+MT268,M027,2026-11-04T08:00:00+05:30,2026-11-04T09:00:00+05:30,Inspection,Unstable temperature signal,Inspected temperature probe,,T011,550,Completed
+MT269,M027,2026-11-29T08:00:00+05:30,2026-11-29T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T009,450,Completed
+MT270,M028,2026-06-23T08:00:00+05:30,2026-06-23T09:00:00+05:30,Inspection,Seal leakage,Inspected seal,,T016,500,Completed
+MT271,M028,2026-07-20T08:00:00+05:30,2026-07-20T14:00:00+05:30,Corrective,Bearing noise,Replaced bearing,SP091,T016,4550,Completed
+MT272,M028,2026-07-29T08:00:00+05:30,2026-07-29T13:00:00+05:30,Corrective,Loose mount,Replaced mount,SP096,T018,3300,Completed
+MT273,M028,2026-08-23T08:00:00+05:30,2026-08-23T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T018,600,Completed
+MT274,M028,2026-09-03T08:00:00+05:30,2026-09-03T13:00:00+05:30,Corrective,Speed signal loss,Replaced speed sensor,SP097,T016,5350,Completed
+MT275,M028,2026-09-18T08:00:00+05:30,2026-09-18T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T016,500,Completed
+MT276,M028,2026-10-13T08:00:00+05:30,2026-10-13T11:00:00+05:30,Corrective,Bearing noise,Replaced bearing,SP091,T018,3350,Completed
+MT277,M028,2026-10-26T08:00:00+05:30,2026-10-26T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T018,600,Completed
+MT278,M028,2026-11-13T08:00:00+05:30,2026-11-13T09:00:00+05:30,Inspection,Speed signal loss,Inspected speed sensor,,T016,500,Completed
+MT279,M028,2026-11-23T08:00:00+05:30,2026-11-23T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T016,500,Completed
+MT280,M029,2026-06-29T08:00:00+05:30,2026-06-29T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T015,450,Completed
+MT281,M029,2026-07-14T08:00:00+05:30,2026-07-14T10:00:00+05:30,Corrective,Misalignment,Replaced coupling,SP075,T013,2800,Completed
+MT282,M029,2026-08-04T08:00:00+05:30,2026-08-04T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T015,450,Completed
+MT283,M029,2026-08-22T08:00:00+05:30,2026-08-22T09:00:00+05:30,Inspection,Unstable temperature signal,Inspected temperature probe,,T013,350,Completed
+MT284,M029,2026-09-06T08:00:00+05:30,2026-09-06T11:00:00+05:30,Corrective,Misalignment,Replaced coupling,SP075,T013,3150,Completed
+MT285,M029,2026-09-20T08:00:00+05:30,2026-09-20T09:00:00+05:30,Inspection,Cooling fan noise,Inspected cooling fan,,T017,550,Completed
+MT286,M029,2026-10-08T08:00:00+05:30,2026-10-08T14:00:00+05:30,Corrective,Belt wear,Replaced drive belt,SP076,T015,5650,Completed
+MT287,M029,2026-10-23T08:00:00+05:30,2026-10-23T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T013,350,Completed
+MT288,M029,2026-11-09T08:00:00+05:30,2026-11-09T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T015,450,Completed
+MT289,M029,2026-11-27T08:00:00+05:30,2026-11-27T09:00:00+05:30,Inspection,Speed signal loss,Inspected speed sensor,,T013,350,Completed
+MT290,M030,2026-06-25T08:00:00+05:30,2026-06-25T09:00:00+05:30,Inspection,Misalignment,Inspected coupling,,T012,600,Completed
+MT291,M030,2026-07-12T08:00:00+05:30,2026-07-12T14:00:00+05:30,Corrective,Cooling fan noise,Replaced cooling fan,SP062,T010,3400,Completed
+MT292,M030,2026-07-27T08:00:00+05:30,2026-07-27T09:00:00+05:30,Inspection,Cooling fan noise,Inspected cooling fan,,T010,500,Completed
+MT293,M030,2026-08-16T08:00:00+05:30,2026-08-16T09:00:00+05:30,Inspection,Cooling fan noise,Inspected cooling fan,,T008,400,Completed
+MT294,M030,2026-09-04T08:00:00+05:30,2026-09-04T11:00:00+05:30,Corrective,Loose mount,Replaced mount,SP060,T012,2350,Completed
+MT295,M030,2026-09-21T08:00:00+05:30,2026-09-21T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T010,500,Completed
+MT296,M030,2026-10-03T08:00:00+05:30,2026-10-03T12:00:00+05:30,Corrective,Cooling fan noise,Replaced cooling fan,SP062,T012,2800,Completed
+MT297,M030,2026-10-18T08:00:00+05:30,2026-10-18T09:00:00+05:30,Inspection,Seal leakage,Inspected seal,,T010,500,Completed
+MT298,M030,2026-11-04T08:00:00+05:30,2026-11-04T09:00:00+05:30,Inspection,Belt wear,Inspected drive belt,,T008,400,Completed
+MT299,M030,2026-12-02T08:00:00+05:30,2026-12-02T09:00:00+05:30,Inspection,Loose mount,Inspected mount,,T012,600,Completed

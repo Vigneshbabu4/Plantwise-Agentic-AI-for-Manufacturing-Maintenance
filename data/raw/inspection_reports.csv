@@ -1,0 +1,152 @@
+﻿inspection_id,maintenance_id,equipment_id,inspection_date,inspector_id,observations,findings,approval_status
+IR001,MT001,M001,2026-07-20,T003,Loose mount,Repair recorded,Approved
+IR003,MT003,M001,2026-08-16,T005,Cooling fan noise,Follow-up monitoring requested,Approved
+IR005,MT005,M001,2026-09-24,T003,Bearing noise,Follow-up monitoring requested,Approved
+IR007,MT007,M001,2026-10-28,T005,Seal leakage,Follow-up monitoring requested,Approved
+IR009,MT009,M001,2026-11-23,T001,Bearing noise,Follow-up monitoring requested,Pending
+IR011,MT011,M002,2026-07-13,T002,Speed signal loss,Repair recorded,Approved
+IR013,MT013,M002,2026-08-18,T006,Loose mount,Follow-up monitoring requested,Approved
+IR015,MT015,M002,2026-09-21,T004,Belt wear,Follow-up monitoring requested,Approved
+IR017,MT017,M002,2026-10-20,T006,Bearing noise,Follow-up monitoring requested,Approved
+IR019,MT019,M002,2026-11-24,T002,Speed signal loss,Follow-up monitoring requested,Approved
+IR021,MT021,M003,2026-07-18,T009,Cooling fan noise,Repair recorded,Approved
+IR023,MT023,M003,2026-08-18,T011,Loose mount,Follow-up monitoring requested,Approved
+IR025,MT025,M003,2026-09-19,T009,  Bearing noise ,Follow-up monitoring requested,Approved
+IR027,MT027,M003,2026-11-26,T007,Seal leakage,Follow-up monitoring requested,Approved
+IR028,MT028,M003,2026-12-05,T009,Seal leakage,Repeated leakage reported after prior inspection,Approved
+IR029,MT029,M003,2026-12-15,T007,Seal leakage,Repeated leakage reported after prior inspection,Approved
+IR031,MT031,M004,2026-07-19,T014,Loose mount,Repair recorded,Approved
+IR033,MT033,M004,2026-08-15,T016,Bearing noise,Follow-up monitoring requested,Approved
+IR035,MT035,M004,2026-09-20,T018,Bearing noise,Follow-up monitoring requested,Approved
+IR037,MT037,M004,2026-10-22,T014,Misalignment,Follow-up monitoring requested,Approved
+IR039,MT039,M004,2026-11-29,T014,Cooling fan noise,Follow-up monitoring requested,Approved
+IR041,MT041,M005,2026-07-15,T015,Loose mount,Repair recorded,Approved
+IR043,MT043,M005,2026-08-19,T017,UNSTABLE TEMPERATURE SIGNAL,Follow-up monitoring requested,Approved
+IR045,MT045,M005,2026-09-24,T015,Misalignment,Follow-up monitoring requested,Approved
+IR047,MT047,M005,2026-10-26,T015,Seal leakage,Follow-up monitoring requested,Approved
+IR049,MT049,M005,2026-11-26,T017,Seal leakage,Follow-up monitoring requested,Pending
+IR051,MT051,M006,2026-07-17,T008,Misalignment,Repair recorded,Approved
+IR053,MT053,M006,2026-08-18,T012,Cooling fan noise,Follow-up monitoring requested,Approved
+IR055,MT055,M006,2026-09-18,T012,Seal leakage,Follow-up monitoring requested,Approved
+IR057,MT057,M006,2026-10-25,T012,  Seal leakage ,Follow-up monitoring requested,Approved
+IR059,MT059,M006,2026-11-23,T008,Belt wear,Follow-up monitoring requested,Approved
+IR061,MT061,M007,2026-07-15,T001,Speed signal loss,Repair recorded,Approved
+IR063,MT063,M007,2026-08-18,T001,Loose mount,Follow-up monitoring requested,Approved
+IR065,MT065,M007,2026-09-19,T005,Loose mount,Follow-up monitoring requested,Approved
+IR067,MT067,M007,2026-10-29,T005,Belt wear,Follow-up monitoring requested,Approved
+IR069,MT069,M007,2026-11-24,T005,Belt wear,Follow-up monitoring requested,Approved
+IR071,MT071,M008,2026-07-11,T002,Cooling fan noise,Repair recorded,Approved
+IR073,MT073,M008,2026-08-18,T002,Bearing noise,Follow-up monitoring requested,Approved
+IR075,MT075,M008,2026-09-17,T004,Loose mount,Follow-up monitoring requested,Approved
+IR077,MT077,M008,2026-10-26,T006,Loose mount,Follow-up monitoring requested,Approved
+IR079,MT079,M008,2026-12-01,T006,Belt wear,Follow-up monitoring requested,Approved
+IR081,MT081,M009,2026-07-19,T007,Belt wear,Repair recorded,Approved
+IR083,MT083,M009,2026-08-20,T009,Loose mount,Follow-up monitoring requested,Approved
+IR085,MT085,M009,2026-09-15,T009,Misalignment,Follow-up monitoring requested,Approved
+IR087,MT087,M009,2026-10-30,T007,Unstable temperature signal,Follow-up monitoring requested,Approved
+IR089,MT089,M009,2026-11-28,T009,Speed signal loss,Follow-up monitoring requested,Pending
+IR091,MT091,M010,2026-07-14,T018,Bearing noise,Repair recorded,Approved
+IR093,MT093,M010,2026-08-19,T014,Cooling fan noise,Follow-up monitoring requested,Approved
+IR095,MT095,M010,2026-09-19,T014,Misalignment,Follow-up monitoring requested,Approved
+IR097,MT097,M010,2026-10-26,T016,Loose mount,Follow-up monitoring requested,Approved
+IR099,MT099,M010,2026-11-23,T018,Speed signal loss,Follow-up monitoring requested,Approved
+IR101,MT101,M011,2026-07-09,T015,Belt wear,Repair recorded,Approved
+IR103,MT103,M011,2026-08-11,T017,Cooling fan noise,Follow-up monitoring requested,Approved
+IR105,MT105,M011,2026-09-23,T017,Unstable temperature signal,Follow-up monitoring requested,Approved
+IR107,MT107,M011,2026-10-29,T015,Misalignment,Follow-up monitoring requested,Approved
+IR109,MT109,M011,2026-11-29,T015,Belt wear,Follow-up monitoring requested,Approved
+IR111,MT111,M012,2026-07-19,T008,Cooling fan noise,Repair recorded,Approved
+IR113,MT113,M012,2026-08-18,T008,Bearing noise,Follow-up monitoring requested,Approved
+IR115,MT115,M012,2026-09-22,T010,Unstable temperature signal,Follow-up monitoring requested,Approved
+IR117,MT117,M012,2026-10-28,T008,Unstable temperature signal,Follow-up monitoring requested,Approved
+IR119,MT119,M012,2026-11-29,T008,Belt wear,Follow-up monitoring requested,Approved
+IR121,MT121,M013,2026-07-11,T005,Speed signal loss,Repair recorded,Approved
+IR123,MT123,M013,2026-08-15,T003,Belt wear,Follow-up monitoring requested,Approved
+IR125,MT125,M013,2026-09-19,T001,Misalignment,Follow-up monitoring requested,Approved
+IR127,MT127,M013,2026-10-26,T005,Cooling fan noise,Follow-up monitoring requested,Approved
+IR129,MT129,M013,2026-11-30,T001,Misalignment,Follow-up monitoring requested,Pending
+IR131,MT131,M014,2026-07-15,T004,Belt wear,Repair recorded,Approved
+IR133,MT133,M014,2026-08-23,T006,Bearing noise,Follow-up monitoring requested,Approved
+IR135,MT135,M014,2026-09-17,T006,Belt wear,Follow-up monitoring requested,Approved
+IR137,MT137,M014,2026-10-28,T004,Unstable temperature signal,Follow-up monitoring requested,Approved
+IR139,MT139,M014,2026-11-28,T004,Cooling fan noise,Follow-up monitoring requested,Approved
+IR141,MT141,M015,2026-07-20,T009,Seal leakage,Repair recorded,Approved
+IR143,MT143,M015,2026-08-21,T011,Unstable temperature signal,Follow-up monitoring requested,Approved
+IR145,MT145,M015,2026-09-15,T011,Belt wear,Follow-up monitoring requested,Approved
+IR147,MT147,M015,2026-10-21,T011,Speed signal loss,Follow-up monitoring requested,Approved
+IR149,MT149,M015,2026-11-25,T009,Loose mount,Follow-up monitoring requested,Approved
+IR151,MT151,M016,2026-07-14,T016,Cooling fan noise,Repair recorded,Approved
+IR153,MT153,M016,2026-08-11,T014,Loose mount,Follow-up monitoring requested,Approved
+IR155,MT155,M016,2026-09-19,T018,Misalignment,Follow-up monitoring requested,Approved
+IR157,MT157,M016,2026-10-27,T016,Unstable temperature signal,Follow-up monitoring requested,Approved
+IR159,MT159,M016,2026-11-26,T016,Misalignment,Follow-up monitoring requested,Approved
+IR161,MT161,M017,2026-07-17,T015,Seal leakage,Repair recorded,Approved
+IR163,MT163,M017,2026-08-11,T013,Bearing noise,Follow-up monitoring requested,Approved
+IR165,MT165,M017,2026-09-21,T015,Unstable temperature signal,Follow-up monitoring requested,Approved
+IR167,MT167,M017,2026-10-28,T013,Loose mount,Follow-up monitoring requested,Approved
+IR169,MT169,M017,2026-12-02,T015,Bearing noise,Follow-up monitoring requested,Pending
+IR171,MT171,M018,2026-07-16,T012,Loose mount,Repair recorded,Approved
+IR173,MT173,M018,2026-08-20,T008,Seal leakage,Follow-up monitoring requested,Approved
+IR175,MT175,M018,2026-09-15,T008,Cooling fan noise,Follow-up monitoring requested,Approved
+IR177,MT177,M018,2026-10-20,T012,Bearing noise,Follow-up monitoring requested,Approved
+IR179,MT179,M018,2026-11-29,T010,cooling fan noise ,Follow-up monitoring requested,Approved
+IR181,MT181,M019,2026-07-14,T005,Misalignment,Repair recorded,Approved
+IR183,MT183,M019,2026-08-22,T001,Misalignment,Follow-up monitoring requested,Approved
+IR185,MT185,M019,2026-09-22,T005,Unstable temperature signal,Follow-up monitoring requested,Approved
+IR187,MT187,M019,2026-10-20,T003,Misalignment,Follow-up monitoring requested,Approved
+IR189,MT189,M019,2026-11-26,T001,Bearing noise,Follow-up monitoring requested,Approved
+IR191,MT191,M020,2026-07-12,T002,Unstable temperature signal,Repair recorded,Approved
+IR193,MT193,M020,2026-08-20,T002,Seal leakage,Follow-up monitoring requested,Approved
+IR195,MT195,M020,2026-09-15,T002,Misalignment,Follow-up monitoring requested,Approved
+IR197,MT197,M020,2026-10-24,T004,Seal leakage,Follow-up monitoring requested,Approved
+IR199,MT199,M020,2026-11-26,T002,Loose mount,Follow-up monitoring requested,Approved
+IR201,MT201,M021,2026-07-08,T011,Belt wear,Repair recorded,Approved
+IR203,MT203,M021,2026-08-11,T007,Loose mount,Follow-up monitoring requested,Approved
+IR205,MT205,M021,2026-09-17,T007,Misalignment,Follow-up monitoring requested,Approved
+IR207,MT207,M021,2026-10-24,T011,Cooling   fan   noise  ,Follow-up monitoring requested,Approved
+IR209,MT209,M021,2026-11-23,T007,Cooling fan noise,Follow-up monitoring requested,Pending
+IR211,MT211,M022,2026-07-17,T016,Loose mount,Repair recorded,Approved
+IR213,MT213,M022,2026-08-15,T018,Loose mount,Follow-up monitoring requested,Approved
+IR215,MT215,M022,2026-09-25,T014,Bearing noise,Follow-up monitoring requested,Approved
+IR217,MT217,M022,2026-10-20,T016,Unstable temperature signal,Follow-up monitoring requested,Approved
+IR219,MT219,M022,2026-11-29,T018,Unstable temperature signal,Follow-up monitoring requested,Approved
+IR221,MT221,M023,2026-07-14,T017,Loose mount,Repair recorded,Approved
+IR223,MT223,M023,2026-08-20,T017,Seal leakage,Follow-up monitoring requested,Approved
+IR225,MT225,M023,2026-09-24,T017,Unstable temperature signal,Follow-up monitoring requested,Approved
+IR227,MT227,M023,2026-10-23,T015,Speed signal loss,Follow-up monitoring requested,Approved
+IR229,MT229,M023,2026-11-24,T013,Belt wear,Follow-up monitoring requested,Approved
+IR231,MT231,M024,2026-07-12,T012,Speed signal loss,Repair recorded,Approved
+IR233,MT233,M024,2026-08-14,T010,Bearing noise,Follow-up monitoring requested,Approved
+IR235,MT235,M024,2026-09-23,T008,Seal leakage,Follow-up monitoring requested,Approved
+IR237,MT237,M024,2026-10-26,T012,Seal leakage,Follow-up monitoring requested,Approved
+IR239,MT239,M024,2026-12-03,T012,Belt wear,Follow-up monitoring requested,Approved
+IR241,MT241,M025,2026-07-12,T003,Speed signal loss,Repair recorded,Approved
+IR243,MT243,M025,2026-08-11,T001,Loose mount,Follow-up monitoring requested,Approved
+IR245,MT245,M025,2026-09-21,T003,Bearing noise,Follow-up monitoring requested,Approved
+IR247,MT247,M025,2026-10-19,T001,Loose mount,Follow-up monitoring requested,Approved
+IR249,MT249,M025,2026-11-23,T005,Unstable temperature signal,Follow-up monitoring requested,Pending
+IR251,MT251,M026,2026-07-16,T004,Misalignment,Repair recorded,Approved
+IR253,MT253,M026,2026-08-22,T002,Loose mount,Follow-up monitoring requested,Approved
+IR255,MT255,M026,2026-09-21,T006,Belt wear,Follow-up monitoring requested,Approved
+IR257,MT257,M026,2026-10-28,T006,Belt wear,Follow-up monitoring requested,Approved
+IR259,MT259,M026,2026-11-22,T002,Belt wear,Follow-up monitoring requested,Approved
+IR261,MT261,M027,2026-07-12,T011,Bearing noise,Repair recorded,Approved
+IR263,MT263,M027,2026-08-23,T011,Unstable temperature signal,Follow-up monitoring requested,Approved
+IR265,MT265,M027,2026-09-23,T011,Belt wear,Follow-up monitoring requested,Approved
+IR267,MT267,M027,2026-10-27,T009,Misalignment,Follow-up monitoring requested,Approved
+IR269,MT269,M027,2026-11-29,T009,Misalignment,Follow-up monitoring requested,Approved
+IR271,MT271,M028,2026-07-20,T016,Bearing noise,Repair recorded,Approved
+IR273,MT273,M028,2026-08-23,T018,Loose mount,Follow-up monitoring requested,Approved
+IR275,MT275,M028,2026-09-18,T016,Belt wear,Follow-up monitoring requested,Approved
+IR277,MT277,M028,2026-10-26,T018,Belt wear,Follow-up monitoring requested,Approved
+IR279,MT279,M028,2026-11-23,T016,Belt wear,Follow-up monitoring requested,Approved
+IR281,MT281,M029,2026-07-14,T013,Misalignment,Repair recorded,Approved
+IR283,MT283,M029,2026-08-22,T013,Unstable temperature signal,Follow-up monitoring requested,Approved
+IR285,MT285,M029,2026-09-20,T017,Cooling fan noise,Follow-up monitoring requested,Approved
+IR287,MT287,M029,2026-10-23,T013,Misalignment,Follow-up monitoring requested,Approved
+IR289,MT289,M029,2026-11-27,T013,Speed signal loss,Follow-up monitoring requested,Pending
+IR291,MT291,M030,2026-07-12,T010,Cooling fan noise,Repair recorded,Approved
+IR293,MT293,M030,2026-08-16,T008,Cooling fan noise,Follow-up monitoring requested,Approved
+IR295,MT295,M030,2026-09-21,T010,Loose mount,Follow-up monitoring requested,Approved
+IR297,MT297,M030,2026-10-18,T010,Seal leakage,Follow-up monitoring requested,Approved
+IR299,MT299,M030,2026-12-02,T012,Loose mount,Follow-up monitoring requested,Approved

@@ -1,0 +1,2 @@
+DEMO-R01 | Revision 1 | All models | Classroom simulation
+For a technician assignment check the date of the roster, certification, shift and production schedule. Leave the inspection pending if any record is unavailable.

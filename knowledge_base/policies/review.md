@@ -1,0 +1,2 @@
+DEMO-P01 | Revision 1 | All models | Classroom simulation
+Inspection approval requires an engineering reviewer. An approval does not issue a work order or authorise operation. If the equipment manual is missing, request verification before using a limit.

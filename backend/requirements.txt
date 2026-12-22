@@ -1,0 +1,15 @@
+-r ../requirements.txt
+fastapi>=0.115
+uvicorn
+sqlalchemy>=2
+pydantic>=2
+python-dotenv
+python-multipart
+httpx
+pytest
+reportlab
+pypdf
+langchain>=1
+numpy
+
+langgraph-checkpoint-sqlite>=3.2
