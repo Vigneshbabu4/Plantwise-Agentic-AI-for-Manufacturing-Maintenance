@@ -529,3 +529,110 @@
     font-size: 34px;
   }
 }
+
+.pw-access {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+}
+.pw-theme {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #cad7e4;
+  color: #234667;
+}
+.pw-theme:hover {
+  background: #edf4ff;
+}
+.pw-theme:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+.pw-home.pw-night {
+  color-scheme: dark;
+  --navy: #f3f7ff;
+  --blue: #85baff;
+  color: #edf5ff;
+  background: #081422;
+}
+.pw-night .pw-bar,
+.pw-night .pw-menu,
+.pw-night .pw-bottom {
+  background: #0b192b;
+  border-color: #293d55;
+}
+.pw-night .pw-hero {
+  background: radial-gradient(
+    ellipse at 76% 48%,
+    #22486a 0%,
+    #10263f 37%,
+    #081422 75%
+  );
+}
+.pw-night .pw-grid {
+  filter: brightness(2.5) saturate(0.6);
+}
+.pw-night .pw-nav,
+.pw-night .pw-intro p,
+.pw-night .pw-hint,
+.pw-night .pw-controls,
+.pw-night .pw-bottom span,
+.pw-night .pw-steps p,
+.pw-night .pw-steps a > div {
+  color: #b9cce2;
+}
+.pw-night .pw-eyebrow,
+.pw-night .pw-secondary svg {
+  color: var(--blue);
+}
+.pw-night .pw-toplink,
+.pw-night .pw-secondary,
+.pw-night .pw-steps a,
+.pw-night .pw-controls button,
+.pw-night .pw-theme {
+  background: #11243a;
+  border-color: #344e69;
+  color: #edf5ff;
+}
+.pw-night .pw-theme {
+  color: #ffbf69;
+}
+.pw-night .pw-theme:hover,
+.pw-night .pw-controls button:hover,
+.pw-night .pw-secondary:hover,
+.pw-night .pw-toplink:hover,
+.pw-night .pw-steps a:hover {
+  background: #1c3856;
+  border-color: #81b8ff;
+}
+.pw-night .pw-steps a > div svg {
+  background: #1f405f;
+}
+.pw-night .pw-band {
+  background: #112941;
+}
+.pw-night .pw-primary {
+  background: #245bd7;
+}
+.pw-night .pw-primary:hover {
+  background: #1849b8;
+}
+@media (max-width: 520px) {
+  .pw-access {
+    gap: 6px;
+  }
+  .pw-theme {
+    width: 34px;
+    height: 34px;
+  }
+  .pw-access .pw-toplink svg {
+    display: none;
+  }
+  .pw-home .pw-bar > .pw-wrap {
+    padding-inline: 14px;
+  }
+}

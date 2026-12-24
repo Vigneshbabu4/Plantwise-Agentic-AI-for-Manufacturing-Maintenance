@@ -22,9 +22,10 @@ For export choose pdf or csv and one of investigation, health, risk, recurring, 
 
 ```powershell
 $api = 'http://127.0.0.1:8000/api'
-Invoke-RestMethod "$api/dashboard/summary?plant=PA"
-$case = Invoke-RestMethod "$api/investigations" -Method Post -ContentType 'application/json' -Body '{"machine":"M001","question":"Why is vibration increasing?"}'
-Invoke-RestMethod "$api/investigations/$($case.id)"
+Invoke-RestMethod "$api/auth/login" -Method Post -ContentType 'application/json' -Body '{"role":"Maintenance Engineer"}' -SessionVariable session
+Invoke-RestMethod -WebSession $session "$api/dashboard/summary?plant=PA"
+$case = Invoke-RestMethod -WebSession $session "$api/investigations" -Method Post -ContentType 'application/json' -Body '{"machine":"M001","question":"Why is vibration increasing?"}'
+Invoke-RestMethod -WebSession $session "$api/investigations/$($case.id)"
 ```
 
 GET /api/snapshot supplies counts of machines, sensors, observations and plants, the historical date range and project team for the landing page.
@@ -32,3 +33,14 @@ GET /api/notebooks/walkthrough downloads the fixed Plantwise Jupyter walkthrough
 
 Manager chat uses POST /api/chat with text, language (te-IN, hi-IN or en-IN), optional machine, plant and previous messages. POST /api/chat/transcribe accepts a multipart audio file and language. POST /api/chat/speak takes JSON text and language and returns WAV.
 GET /api/updates lists available schemas, permissions and upload history. GET /api/updates/{table}/template returns the CSV header. POST /api/updates/{table} takes multipart file, month (YYYY-MM), mode (add or update) and apply (false for preview, true for commit).
+
+
+## Session access
+
+GET /api/auth/session lists the roles and the current session. POST /api/auth/login accepts role, optional technician ID in technician and optional key. A successful response sets an eight-hour HTTP-only session cookie. POST /api/auth/logout invalidates it. GET /api/auth/tasks returns the selected technician's schedule or all schedules for administrators. Operational routes require a session or a valid integration key. Only administrators can access /api/updates. Direct role selection is a local simulation feature. See README for key mode.
+
+## Monthly plan
+
+Administrator sessions can POST /api/updates/monthly/release with month and repeated files fields for 14 CSVs or one ZIP. Resend the same payload with confirm set to the preview token to publish. The token changes with the database version and file contents.
+
+GET /api/chat/reminders returns the maintenance queue for the latest published readings and open repair requests. POST /api/chat with a planning question adds constrained Gemini suggestions if available. Administrator, Plant Manager and Maintenance Engineer have access. No approval or scheduling action is performed by chat.

@@ -1,3 +1,4 @@
+import { ProductionSummary, Planner } from "./Fleet";
 import { useState } from "react";
 import { BookOpen } from "lucide-react";
 import { Link } from "react-router-dom";
@@ -15,12 +16,12 @@ import {
 import { Plot } from "../components/charts/Plot";
 import { columns } from "./Overview";
 export function Operations({ page }: { page: string }) {
-  const { params, plant } = useScope();
+  const { params, plant, full } = useScope();
   const [cap, set] = useState(""),
     [method, choose] = useState("priority"),
     [calendar, toggle] = useState(false);
   const plan = useData(
-    ["budget", "planning"].includes(page)
+    full && ["budget", "planning"].includes(page)
       ? "planning?plant=" +
           plant +
           "&strategy=" +
@@ -168,17 +169,17 @@ export function Operations({ page }: { page: string }) {
             )}
           />
           <Link to="/risk">Review rule-based priority →</Link>
-            <div className="mt-6 border-t border-slate-200 pt-4">
-              <h3>Learn how Plantwise builds these models</h3>
-              <p>
-                Follow the data cleaning, charts, X and y split, and model tests
-                in Jupyter. To run the cells, open the notebook inside the
-                Plantwise notebooks folder.
-              </p>
-              <a href="/api/notebooks/walkthrough" download>
-                <BookOpen /> Download walkthrough (.ipynb)
-              </a>
-            </div>
+          <div className="mt-6 border-t border-slate-200 pt-4">
+            <h3>Learn how Plantwise builds these models</h3>
+            <p>
+              Follow the data cleaning, charts, X and y split, and model tests
+              in Jupyter. To run the cells, open the notebook inside the
+              Plantwise notebooks folder.
+            </p>
+            <a href="/api/notebooks/walkthrough" download>
+              <BookOpen /> Download walkthrough (.ipynb)
+            </a>
+          </div>
         </Panel>
       ) : (
         <Loading />
@@ -239,6 +240,8 @@ export function Operations({ page }: { page: string }) {
     case "production":
       return (
         <>
+          <ProductionSummary />
+          {!full && <Planner />}
           <p>
             Reassignment requires verification of compatibility, tooling,
             capacity and availability. Future coverage is unconfirmed.

@@ -84,7 +84,7 @@ def decide(id: str, action: str, body: Review, user=Depends(actor)):
         raise HTTPException(404, "Unknown decision")
     if not body.reason.strip() or not body.reviewer.strip():
         raise HTTPException(422, "Name and reason required")
-    if role not in ["Administrator", "Maintenance Manager"] and not (
+    if role not in ["Administrator", "Plant Manager"] and not (
         action == "submit"
         and role == "Maintenance Engineer"
         or action in ("escalate", "revise")

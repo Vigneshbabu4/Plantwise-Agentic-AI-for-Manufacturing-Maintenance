@@ -231,7 +231,7 @@ def choose(s):
 def execute(name, i):
     if i.role not in {
         "Maintenance Engineer",
-        "Maintenance Manager",
+        "Plant Manager",
         "Administrator",
         "Procurement Reviewer",
         "Production Supervisor",

@@ -20,9 +20,10 @@ export async function api(path: string, body?: any) {
     body: form ? body : JSON.stringify(body),
     headers: {
       ...(!form && body ? { "Content-Type": "application/json" } : {}),
-      "X-Access": sessionStorage.access || "",
     },
   });
+  if (res.status === 401 && location.pathname !== "/login")
+    location.replace("/login");
   const data = await res.json();
   if (!res.ok)
     throw Error(
@@ -123,6 +124,7 @@ export function Table({
     [sort, setSort] = useState<SortingState>([]),
     [page, setPage] = useState(0);
   const nav = useNavigate();
+  const { full } = useScope();
   const result = useData(
     path
       ? path +
@@ -207,8 +209,9 @@ export function Table({
               {table.getRowModel().rows.map((r) => (
                 <tr
                   key={r.id}
-                  className={r.original.equipment_id ? "click" : ""}
+                  className={full && r.original.equipment_id ? "click" : ""}
                   onClick={() =>
+                    full &&
                     r.original.equipment_id &&
                     nav("/machines/" + r.original.equipment_id)
                   }

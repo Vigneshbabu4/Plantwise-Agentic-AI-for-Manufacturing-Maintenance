@@ -25,6 +25,9 @@ def isolated(tmp_path, monkeypatch):
             )
         )
     monkeypatch.setattr(state, "PATH", target)
+    monkeypatch.setenv("PW_REQUIRE_ROLE_KEYS","0")
+    client.cookies.clear()
+    client.post("/api/auth/login",json={"role":"Administrator"})
     monkeypatch.setenv("SEMANTIC", "0")
     monkeypatch.setenv("USE_GEMINI", "0")
     monkeypatch.setenv("PW_MAINTENANCE_MANAGER", "test-manager")
@@ -86,6 +89,7 @@ def test_flow():
     assert client.get("/api/investigations/" + id + "/events").json()
     path = "/api/approvals/" + id + "/"
     data = dict(reason="Checked evidence", reviewer="Tester", version=r["version"])
+    client.post("/api/auth/login",json={"role":"Maintenance Engineer"})
     assert client.post(path + "submit", json=data).status_code == 200
     assert client.post(path + "approve", json=data).status_code == 403
     for code in [200, 409]:

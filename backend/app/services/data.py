@@ -39,6 +39,7 @@ def refresh():
     load_records()
     series.cache_clear()
     fleet.cache_clear()
+    baseline.cache_clear()
 
 
 # The source database is preserved. Simulation edits use a private copy.
@@ -147,6 +148,79 @@ def select(rows, p="", m="", key="", a=None, b=None):
     ]
 
 
+@lru_cache(maxsize=64)
+def baseline(mid, cutoff="9999"):
+    import numpy as np
+    from sklearn.ensemble import IsolationForest
+
+    samples = query(
+        """SELECT max(case when sensor_type='Temperature' then value end) t,
+        max(case when sensor_type='Vibration' then value end) v FROM sensor_observations
+        WHERE equipment_id=:mid and timestamp<:cutoff and quality_status='Valid' GROUP BY timestamp
+        HAVING t is not null and v is not null ORDER BY timestamp DESC LIMIT 1500""",
+        mid=mid,
+        cutoff=cutoff,
+    )
+    if len(samples) < 50:
+        return None
+    a = np.array([[r["t"], r["v"]] for r in samples])
+    model = IsolationForest(n_estimators=40, random_state=42, contamination=0.02).fit(a)
+    return model, np.percentile(a, 99, axis=0)
+
+
+def monthly_flags(mid, readings):
+    # Compare the latest uploaded features with the pre-month reference only.
+    if not working_path.exists() or os.getenv("SOURCE_URL"):
+        return []
+    if not query("select 1 from sqlite_master where name='monthly_inventory'"):
+        return []
+    import numpy as np
+
+    flags = []
+    for sensor in ("Temperature", "Vibration", "Pressure", "Current"):
+        latest = next(
+            (
+                r
+                for r in readings
+                if r["sensor_type"] == sensor
+                and r["quality_status"] == "Valid"
+                and r["value"] is not None
+            ),
+            None,
+        )
+        if not latest:
+            continue
+        prior = query(
+            """select value from sensor_observations where equipment_id=:mid and timestamp<:start and sensor_type=:sensor and quality_status='Valid' and value is not null order by timestamp desc limit 1000""",
+            mid=mid,
+            start=LAST[:7] + "-01",
+            sensor=sensor,
+        )
+        if len(prior) < 50:
+            continue
+        values = np.array([r["value"] for r in prior])
+        value = latest["value"]
+        if value > np.percentile(values, 99) or value < np.percentile(values, 1):
+            flags.append(f"{sensor} {value} {latest['unit']} outside prior 1–99% range")
+    pair = {}
+    for obs in readings:
+        if obs["quality_status"] == "Valid" and obs["value"] is not None:
+            pair.setdefault(obs["timestamp"], {})[obs["sensor_type"]] = obs["value"]
+    both = next(
+        (v for v in pair.values() if "Temperature" in v and "Vibration" in v), None
+    )
+    if both:
+        trained = baseline(mid, LAST[:7] + "-01")
+        if (
+            trained
+            and trained[0].predict([[both["Temperature"], both["Vibration"]]])[0] < 0
+        ):
+            flags.append(
+                "Isolation Forest flagged the latest temperature and vibration pair"
+            )
+    return flags
+
+
 @lru_cache(1)
 def fleet():
     rows = []
@@ -200,12 +274,18 @@ def fleet():
             ]
             if condition
         ]
+        anomalies = monthly_flags(m, readings)
+        factors.extend(anomalies)
         risk = (
             "High"
-            if overdue or rise or (high and repeats >= 2)
+            if anomalies or overdue or rise or (high and repeats >= 2)
             else "Medium" if high or repeats >= 2 else "Low"
         )
-        health = "Review" if overdue or rise else "Check data" if gaps else "Stable"
+        health = (
+            "Review"
+            if anomalies or overdue or rise
+            else "Check data" if gaps else "Stable"
+        )
         if (
             not any(
                 x["quality_status"] == "Valid" and x["value"] is not None

@@ -4,6 +4,7 @@ import json
 import os
 import re
 import httpx
+from langsmith import traceable, get_current_run_tree
 
 
 def enabled():
@@ -13,6 +14,13 @@ def enabled():
     )
 
 
+@traceable(
+    name="Gemini generation",
+    run_type="llm",
+    process_inputs=lambda _: {},
+    process_outputs=lambda _: {"redacted": True},
+    metadata={"ls_provider": "google_genai"},
+)
 def generate(instruction, payload, schema):
     model = os.getenv("GEMINI_MODEL", "gemini-flash-lite-latest")
     if not re.fullmatch(r"gemini-[a-zA-Z0-9.-]+", model):
@@ -32,7 +40,22 @@ def generate(instruction, payload, schema):
         timeout=25,
     )
     response.raise_for_status()
-    parts = response.json()["candidates"][0]["content"]["parts"]
+    data = response.json()
+    run = get_current_run_tree()
+    if run is not None:
+        usage = data.get("usageMetadata") or {}
+        run.add_metadata({"ls_model_name": model})
+        if "totalTokenCount" in usage:
+            n = usage.get("promptTokenCount", 0)
+            total = usage["totalTokenCount"]
+            run.set(
+                usage_metadata={
+                    "input_tokens": n,
+                    "output_tokens": max(0, total - n),
+                    "total_tokens": total,
+                }
+            )
+    parts = data["candidates"][0]["content"]["parts"]
     return json.loads("".join(p.get("text", "") for p in parts if not p.get("thought")))
 
 

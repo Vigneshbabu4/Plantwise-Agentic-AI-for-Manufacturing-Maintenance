@@ -1,3 +1,4 @@
+import { ProductionSummary } from "./Fleet";
 import { useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import {
@@ -56,18 +57,19 @@ const paths = [
 export const columns =
   "equipment_id,equipment_type,facility_id,risk,health,factors,next_service";
 export function Overview() {
-  const { params } = useScope(),
+  const { params, allowed } = useScope(),
     d = useData("dashboard/summary?" + params);
   const [field, set] = useState("Temperature (degC)");
   const cases = useData("reports");
   if (!d) return <Loading />;
   return (
     <>
+      <ProductionSummary />
       <div className="cards">
         {metrics.map((x, i) => {
           const Icon = icons[i];
           return (
-            <Link key={x} to={"/" + paths[i]}>
+            <Link key={x} to={"/" + (allowed(paths[i]) ? paths[i] : "reports")}>
               <span className={"tile t" + i}>
                 <Icon />
               </span>

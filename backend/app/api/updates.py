@@ -317,3 +317,241 @@ def update(
             routes.quality.cache_clear()
             review.expire()
         return dict(count=len(rows), sample=rows[:3], saved=apply)
+
+
+# A monthly release is one transaction. Parent tables precede dependent rows.
+import hashlib, zipfile, json
+from pathlib import Path
+from ..core.state import version
+
+
+def unpack(files):
+    payload = {}
+
+    def include(name, stream):
+        domain = Path(name).stem
+        require(
+            name.lower().endswith(".csv") and domain in schema,
+            "Unexpected file: " + name,
+        )
+        require(domain not in payload, "Duplicate file for " + domain)
+        raw = stream.read(25_000_001)
+        require(
+            len(raw) <= 25_000_000
+            and sum(map(len, payload.values())) + len(raw) <= 100_000_000,
+            "Limit 25 MB per CSV and 100 MB total",
+        )
+        payload[domain] = raw
+
+    try:
+        if len(files) == 1 and (files[0].filename or "").lower().endswith(".zip"):
+            with zipfile.ZipFile(files[0].file) as archive:
+                for info in archive.infolist():
+                    if not info.is_dir():
+                        with archive.open(info) as f:
+                            include(info.filename, f)
+        else:
+            for f in files:
+                include(f.filename or "", f.file)
+    except (zipfile.BadZipFile, RuntimeError, EOFError):
+        raise HTTPException(422, "Use an unencrypted ZIP containing the 14 CSV files")
+    require(
+        len(payload) == 14, "Missing: " + ", ".join(sorted(set(tables) - set(payload)))
+    )
+    return payload
+
+
+def merge(conn, table, raw, month, keys):
+    cols = list(schema[table])
+    pk = cols[0]
+    old = {r[0] for r in conn.execute(f"select {pk} from {table}")}
+    seen = set()
+    inventory_keys = set()
+    count = 0
+    line = 1
+    try:
+        csvfile = csv.DictReader(io.StringIO(raw.decode("utf-8-sig")), strict=True)
+        if csvfile.fieldnames != cols:
+            raise ValueError("Use the template headers in order")
+        conn.execute(
+            f"create unique index if not exists pw_{table}_id on {table}({pk})"
+        )
+        sql = f"insert into {table} ({','.join(cols)}) values ({','.join(':'+k for k in cols)})"
+        mutable = table not in ("sensor_observations", "environmental_records")
+        if mutable:
+            sql += f" on conflict({pk}) do update set " + ",".join(
+                f"{k}=excluded.{k}" for k in cols[1:]
+            )
+        pending = []
+        for line, row in enumerate(csvfile, 2):
+            if line > 150001 or None in row or None in row.values():
+                raise ValueError("Check column count and 150,000 row limit")
+            row = {k: v.strip() for k, v in row.items()}
+            identity = row[pk]
+            if identity in seen:
+                raise ValueError("Repeated " + pk + " " + identity)
+            seen.add(identity)
+            existing = identity in old
+            if existing and not mutable:
+                raise ValueError("Use unique observation IDs")
+            period = month
+            if existing and table in dates and table != "inventory":
+                dt = dates[table]
+                prior = conn.execute(
+                    f"select {dt} from {table} where {pk}=?", (identity,)
+                ).fetchone()[0]
+                if prior != row[dt]:
+                    raise ValueError(
+                        "Existing ID belongs to another date. Use stable unique IDs."
+                    )
+                period = prior[:7]
+            if table == "maintenance_schedules" and row["scheduled_start"][:7] >= month:
+                period = row["scheduled_start"][:7]
+            validate(table, row, period, keys)
+            if (
+                table == "sensor_observations"
+                and row["quality_status"] == "Valid"
+                and row["value"] is None
+            ):
+                raise ValueError("Missing valid sensor value")
+            if table == "inventory":
+                pair = row["facility_id"], row["part_id"]
+                if pair in inventory_keys:
+                    raise ValueError("Duplicate plant and part")
+                inventory_keys.add(pair)
+                if (
+                    existing
+                    and conn.execute(
+                        "select facility_id,part_id from inventory where inventory_id=?",
+                        (identity,),
+                    ).fetchone()
+                    != pair
+                ):
+                    raise ValueError("Inventory ID belongs to another plant or part")
+                conn.execute(
+                    "delete from inventory where facility_id=? and part_id=? and inventory_id<>?",
+                    (row["facility_id"], row["part_id"], identity),
+                )
+            if table in keys:
+                keys[table].add(identity)
+            pending.append(row)
+            if len(pending) == 1000:
+                conn.executemany(sql, pending)
+                pending.clear()
+            count += 1
+        conn.executemany(sql, pending)
+    except (
+        ValueError,
+        TypeError,
+        UnicodeError,
+        csv.Error,
+        sqlite3.IntegrityError,
+    ) as exc:
+        raise HTTPException(422, f"{table}.csv near row {line}: {exc}")
+    if table == "sensor_observations":
+        require(count > 0, "Provide sensor observations for the reporting month")
+    return dict(
+        dataset=table, added=len(seen - old), updated=len(seen & old), rows=count
+    )
+
+
+@router.post("/monthly/release")
+def release(
+    files: list[UploadFile],
+    month: str = Form(),
+    confirm: str = Form(""),
+    user=Depends(actor),
+):
+    require(
+        user[0] == "Administrator" and len(schema) == 14,
+        "Use an administrator account and local SQLite",
+    )
+    require(
+        re.fullmatch(r"[0-9]{4}-(0[1-9]|1[0-2])", month), "Choose a reporting month"
+    )
+    payload = unpack(files)
+    path = d.working_path
+    require(
+        path.resolve() != d.source_path.resolve(),
+        "A separate operational database is required",
+    )
+    with lock, TemporaryDirectory(dir=path.parent) as folder:
+        require(month > d.LAST[:7], "Choose a month after " + d.LAST[:7])
+        token = hashlib.sha256(
+            (version() + month).encode()
+            + b"".join(hashlib.sha256(payload[k]).digest() for k in tables)
+        ).hexdigest()
+        require(
+            not confirm or confirm == token, "Files or database changed. Preview again."
+        )
+        initial = not path.exists()
+        target = Path(folder) / "release.db" if initial else path
+        if initial:
+            with closing(sqlite3.connect(d.source_path)) as src, closing(
+                sqlite3.connect(target)
+            ) as dest:
+                src.backup(dest)
+        with closing(sqlite3.connect(target)) as conn:
+            conn.execute("begin immediate")
+            keys = {
+                t: {
+                    x[0]
+                    for x in conn.execute(f"select {next(iter(schema[t]))} from {t}")
+                }
+                for t in set(refs.values())
+            }
+            conn.execute(
+                "create table if not exists monthly_inventory as select * from inventory where 0"
+            )
+            conn.execute("insert into monthly_inventory select * from inventory")
+            results = [merge(conn, t, payload[t], month, keys) for t in tables]
+            for sql, error in [
+                (
+                    "select 1 from inventory group by facility_id,part_id having count(*)>1",
+                    "Duplicate inventory for the same plant and part",
+                ),
+                (
+                    "select 1 from sensor_observations group by sensor_id having count(distinct equipment_id)>1 or count(distinct sensor_type)>1",
+                    "Sensor assigned to conflicting machines or types",
+                ),
+                (
+                    "select 1 from maintenance_budgets a join maintenance_budgets b on a.facility_id=b.facility_id and a.budget_id<b.budget_id and a.period_start<=b.period_end and b.period_start<=a.period_end",
+                    "Overlapping budget periods",
+                ),
+                (
+                    "select 1 from maintenance_schedules a join maintenance_schedules b on a.schedule_id<b.schedule_id and a.technician_id=b.technician_id where a.status not in ('Completed','Cancelled') and b.status not in ('Completed','Cancelled') and julianday(a.scheduled_start)<julianday(b.scheduled_start)+b.duration_hours/24.0 and julianday(b.scheduled_start)<julianday(a.scheduled_start)+a.duration_hours/24.0",
+                    "Technician already booked",
+                ),
+                (
+                    "select 1 from inspection_reports i join maintenance_history h using(maintenance_id) where i.equipment_id<>h.equipment_id",
+                    "Inspection and maintenance machines differ",
+                ),
+            ]:
+                require(not conn.execute(sql).fetchone(), error)
+            if confirm:
+                conn.execute(
+                    "create table if not exists upload_log(created text,domain text,month text,mode text,records integer,role text)"
+                )
+                conn.execute(
+                    "insert into upload_log values(?,?,?,?,?,?)",
+                    (
+                        now(),
+                        "14 datasets",
+                        month,
+                        "Published",
+                        sum(i["rows"] for i in results),
+                        user[1],
+                    ),
+                )
+                conn.commit()
+            else:
+                conn.rollback()
+        if confirm:
+            if initial:
+                target.replace(path)
+            d.refresh()
+
+            review.snapshot.cache_clear()
+            routes.quality.cache_clear()
+            review.expire()
+        return dict(token=token, rows=results, published=bool(confirm), month=month)

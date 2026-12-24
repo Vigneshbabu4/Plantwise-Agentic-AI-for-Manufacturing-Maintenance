@@ -40,7 +40,7 @@ def upload(
 ):
     if user[0] not in [
         "Administrator",
-        "Maintenance Manager",
+        "Plant Manager",
         "Maintenance Engineer",
     ] or (status == "Approved" and user[0] != "Administrator"):
         raise HTTPException(403, "Administrator key required for approved references")

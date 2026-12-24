@@ -1,3 +1,4 @@
+import { InvestigationModes } from "./Fleet";
 import { useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
@@ -79,7 +80,7 @@ function Evidence({ value }: { value: any }) {
 export function Workflow({ page }: { page: string }) {
   const { id, mid } = useParams(),
     nav = useNavigate(),
-    { notify, gemini } = useScope(),
+    { notify, gemini, role } = useScope(),
     client = useQueryClient();
   const [machine, set] = useState(mid || "M001"),
     [busy, wait] = useState(false),
@@ -238,36 +239,41 @@ export function Workflow({ page }: { page: string }) {
                 {r.machine} · {r.question} <Value k="state" v={r.state} />
               </summary>
               <Link to={"/history/" + r.id}>View evidence · {r.id}</Link>
-              {["Draft", "Pending", "Escalated"].includes(r.state) && (
-                <form
-                  className="ask"
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    const f = new FormData(e.currentTarget);
-                    submit("approvals/" + r.id + "/" + f.get("action"), {
-                      reviewer: f.get("reviewer"),
-                      reason: f.get("reason"),
-                      version: r.version,
-                    });
-                  }}
-                >
-                  <input required name="reviewer" placeholder="Reviewer name" />
-                  <input required name="reason" placeholder="Reason" />
-                  <select name="action">
-                    {(r.state === "Draft"
-                      ? ["submit"]
-                      : r.state === "Pending"
-                        ? ["approve", "reject", "revise", "escalate"]
-                        : ["approve", "reject", "revise"]
-                    ).map((x) => (
-                      <option key={x} value={x}>
-                        {label(x)}
-                      </option>
-                    ))}
-                  </select>
-                  <Button disabled={busy}>Record decision</Button>
-                </form>
-              )}
+              {["Draft", "Pending", "Escalated"].includes(r.state) &&
+                (role !== "Maintenance Engineer" || r.state === "Draft") && (
+                  <form
+                    className="ask"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      const f = new FormData(e.currentTarget);
+                      submit("approvals/" + r.id + "/" + f.get("action"), {
+                        reviewer: f.get("reviewer"),
+                        reason: f.get("reason"),
+                        version: r.version,
+                      });
+                    }}
+                  >
+                    <input
+                      required
+                      name="reviewer"
+                      placeholder="Reviewer name"
+                    />
+                    <input required name="reason" placeholder="Reason" />
+                    <select name="action">
+                      {(r.state === "Draft"
+                        ? ["submit"]
+                        : r.state === "Pending"
+                          ? ["approve", "reject", "revise", "escalate"]
+                          : ["approve", "reject", "revise"]
+                      ).map((x) => (
+                        <option key={x} value={x}>
+                          {label(x)}
+                        </option>
+                      ))}
+                    </select>
+                    <Button disabled={busy}>Record decision</Button>
+                  </form>
+                )}
             </details>
           ))}
         </Panel>
@@ -306,26 +312,35 @@ export function Workflow({ page }: { page: string }) {
             "technicians",
             "shortages",
             "management",
-          ].map((k) => (
-            <article key={k}>
-              <strong>{label(k)}</strong>
-              <Downloads kind={k} />
-            </article>
-          ))}
+          ]
+            .filter(
+              (k) => role !== "Maintenance Engineer" || k !== "management",
+            )
+            .map((k) => (
+              <article key={k}>
+                <strong>{label(k)}</strong>
+                <Downloads kind={k} />
+              </article>
+            ))}
         </Panel>
         {history}
       </>
     );
   if (page === "history" && !id) return history;
-  if (!id)
-    return (
+  if (!id) {
+    const single = (
       <>
         <Panel title="What would you like to investigate?">
           <p>
-            Select a machine, then type a question or pick one below.
-            Fleet comparisons use all plants.
+            Select a machine, then type a question or pick one below. Fleet
+            comparisons use all plants.
           </p>
-          {gemini && <p><b>Gemini</b> receives your question and a short evidence summary. Leave private information out of your question.</p>}
+          {gemini && (
+            <p>
+              <b>Gemini</b> receives your question and a short evidence summary.
+              Leave private information out of your question.
+            </p>
+          )}
           {prompt}
           <div className="tabs">
             {[
@@ -346,6 +361,8 @@ export function Workflow({ page }: { page: string }) {
         {history}
       </>
     );
+    return mid ? single : <InvestigationModes>{single}</InvestigationModes>;
+  }
   if (!active) return <Loading />;
   return (
     <>
@@ -368,7 +385,12 @@ export function Workflow({ page }: { page: string }) {
         </details>
         {active.summary && (
           <>
-            {active.explanation && <><h3>Gemini explanation</h3><p>{active.explanation}</p></>}
+            {active.explanation && (
+              <>
+                <h3>Gemini explanation</h3>
+                <p>{active.explanation}</p>
+              </>
+            )}
             <h3>Recorded findings</h3>
             <p>{active.summary}</p>
             <p>{active.possible_explanations}</p>

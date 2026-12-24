@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Mic, Send, Volume2, Square, MessageCircle, Plus } from "lucide-react";
-import { api, Row } from "../services/common";
+import { api, Row, useScope, useData } from "../services/common";
 import { Button } from "../components/ui/button";
 import "./manager.css";
 
@@ -23,6 +23,30 @@ const examples: Record<string, string[]> = {
   ],
 };
 export function ManagerChat() {
+  const { role, full } = useScope();
+  const reminders = useData(full ? "chat/reminders" : "");
+  const topics: Record<string, string[]> = {
+    Technician: [
+      "Which tasks are assigned to me?",
+      "నా పనులు ఏమిటి?",
+      "मेरे काम क्या हैं?",
+    ],
+    "Production Manager": [
+      "Summarise production orders.",
+      "ఉత్పత్తి ఆర్డర్లు వివరించండి.",
+      "उत्पादन ऑर्डर बताएं।",
+    ],
+    "Finance Manager": [
+      "How much budget remains?",
+      "బడ్జెట్ ఎంత మిగిలింది?",
+      "कितना बजट बचा है?",
+    ],
+    "Inventory Manager": [
+      "How many reorder alerts are there?",
+      "ఎన్ని స్టాక్ హెచ్చరికలు ఉన్నాయి?",
+      "कितने स्टॉक अलर्ट हैं?",
+    ],
+  };
   const [lang, language] = useState(localStorage.pwLanguage || "en-IN");
   const [messages, save] = useState<Row[]>(() =>
     JSON.parse(sessionStorage.pwThread || "[]"),
@@ -250,6 +274,24 @@ export function ManagerChat() {
             New chat
           </button>
         </div>
+        {reminders && (
+          <button
+            className="planHint"
+            disabled={!!busy || recording}
+            onClick={() =>
+              ask(
+                lang === "te-IN"
+                  ? "రాబోయే పనుల ప్రణాళిక"
+                  : lang === "hi-IN"
+                    ? "आगामी रखरखाव योजना"
+                    : "Plan upcoming maintenance",
+              )
+            }
+          >
+            Plan upcoming work · {reminders.overdue} overdue · {reminders.high}{" "}
+            high priority · through {reminders.until}
+          </button>
+        )}
         <div className="thread" aria-live="polite">
           {!messages.length && (
             <div className="welcome">
@@ -259,13 +301,18 @@ export function ManagerChat() {
                   ? "యంత్రాల గురించి అడగండి"
                   : lang === "hi-IN"
                     ? "मशीनों के बारे में पूछें"
-                    : "Ask about your machines"}
+                    : full
+                      ? "Ask about your machines"
+                      : role + " assistant"}
               </h2>
               <p>
                 Choose a question or use the microphone. Review the transcript
                 before sending.
               </p>
-              {examples[lang].map((q) => (
+              {(full
+                ? examples[lang]
+                : [topics[role]?.[["en-IN", "te-IN", "hi-IN"].indexOf(lang)]]
+              ).map((q) => (
                 <button
                   key={q}
                   disabled={!!busy || recording}
@@ -287,6 +334,59 @@ export function ManagerChat() {
                   Plantwise · {m.source} · {m.as_of} {m.plant}
                 </small>
                 {m.answer}
+                {m.plan?.map((r: Row) => (
+                  <details key={r.machine} className="planCard">
+                    <summary>
+                      {r.machine} · {r.risk} · {r.work} {r.due} · {r.action}
+                    </summary>
+                    <p>
+                      {r.plant} · {r.status} · {r.evidence}
+                    </p>
+                    <p>
+                      Sensor coverage · {r.reliability}. Last service ·{" "}
+                      {r.last_service || "Unknown"}. Recorded failures ·{" "}
+                      {r.failures}.
+                    </p>
+                    <p>
+                      {r.stock} · Technician · {r.candidate}
+                    </p>
+                    <p>
+                      Proposed window · {r.proposal || "Unscheduled"} ·{" "}
+                      {r.production} · {r.funding}{" "}
+                      {r.estimated_inr != null && " · ₹" + r.estimated_inr}
+                    </p>
+                    <p>
+                      {r.agent ? "Agent suggestion" : "Rule-based suggestion"} ·{" "}
+                      {r.action}. Repair status · {r.approval || "No request"}
+                      {r.verification &&
+                        " · Latest repair reading: " + r.verification}
+                      . A plan never authorizes work.
+                    </p>
+                    <Link to={"/investigate/" + r.machine}>
+                      Investigate evidence
+                    </Link>
+                    {r.active && (
+                      <Link to={"/live?tab=Requests&plant=" + r.plant}>
+                        Review existing request
+                      </Link>
+                    )}
+                    {!r.active &&
+                      ["Administrator", "Maintenance Engineer"].includes(
+                        role,
+                      ) && (
+                        <Link
+                          to={
+                            "/live?tab=Add+data&plant=" +
+                            r.plant +
+                            "&repair=" +
+                            r.machine
+                          }
+                        >
+                          Draft repair request
+                        </Link>
+                      )}
+                  </details>
+                ))}
                 <div className="manager-tools">
                   {m.machines.map((id: string) => (
                     <Link key={id} to={"/machines/" + id}>

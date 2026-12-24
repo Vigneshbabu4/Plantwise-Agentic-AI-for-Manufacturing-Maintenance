@@ -6,9 +6,22 @@ G. Vignesh Babu · P. Annapurna · M. Yatheesh Chandra
 
 ## Start on this laptop
 
-Double-click **Start.bat** in the project root. It starts FastAPI on [port 8000](http://127.0.0.1:8000/docs), waits for the data service and opens React at [port 5173](http://127.0.0.1:5173). Close both terminal windows to stop the servers.
+Open two PowerShell terminals in the project root. Start the backend in the first terminal using the installed Python environment.
 
-The installed project-local Python environment on this laptop is `.semantic`. It inherits existing Python packages and includes ChromaDB and the LangGraph SQLite adapter. The launcher prefers it when present. For an independent environment on another laptop, copy source and data without virtual environments, private settings, role keys, workflow databases, vector caches or node_modules.
+```powershell
+.\.semantic\Scripts\python.exe -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+```
+
+Start React in the second terminal.
+
+```powershell
+Set-Location frontend
+npm.cmd run dev
+```
+
+Open [Plantwise login](http://127.0.0.1:5173/login). Keep both terminals open. Press Ctrl+C in each to stop.
+
+The installed project-local Python environment on this laptop is `.semantic`. It inherits existing Python packages and includes ChromaDB and the LangGraph SQLite adapter. For an independent environment on another laptop, copy source and data without virtual environments, private settings, role keys, workflow databases, vector caches or node_modules.
 
 ## Clean installation
 
@@ -20,10 +33,10 @@ python -m venv .venv
 Set-Location frontend
 npm.cmd ci
 Set-Location ..
-.\Start.bat
+.\.venv\Scripts\python.exe -m backend.setup_local
 ```
 
-If running services manually, run `python -m backend.setup_local` once, then `python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000` in the project root. Run `npm.cmd run dev` from frontend in another terminal. Use your selected Python environment for every command. One Uvicorn worker only. Keep both services on loopback.
+After setup, follow the two-terminal instructions above with `.venv` in place of `.semantic`. Use one Uvicorn worker and keep both services on loopback.
 
 ## Database and data
 
@@ -31,11 +44,56 @@ The supplied database at `database/manufacturing.db` is sufficient. The new API 
 
 New investigations, tool evidence, audit entries and extracted documents live in `database/workflows.db`. LangGraph checkpoints use the sibling file ending in `.checkpoints.db`. Back up both with the app stopped. Test data uses isolated databases. Document text and questions are stored locally in plain text. Use only on a trusted single-user machine.
 
+## Monthly workflow
+
+1. Sign in as Administrator and open Monthly upload. Download the CSV headers from File names and CSV templates. Choose a month later than the last readings. Use UTF-8, stable unique IDs, ISO dates and IST timestamps with +05:30. Keep the supplied column names and order.
+2. Select all 14 CSV files or a ZIP containing them. Include new sensor and environmental observations only. Supply at least one sensor reading. Use a header-only CSV for unchanged tables. Include updated master records and orders with their existing IDs. Existing dated records keep their original dates. Future maintenance schedules are allowed. Use a separate budget ID for each period and one inventory record per plant and part.
+3. Validate and preview the added and updated counts. Fix errors in the source files. Publish the same files only after review. The database transaction covers all 14 datasets. Original CSV files and manufacturing.db remain unchanged. Back up operations.db and workflows.db before live use.
+4. Open Manager Chat and choose Plan upcoming work. This shows the next 30 days from the last sensor date. Ask “Plan next week” for seven days. Reminders appear inside the app. They cover overdue work, upcoming maintenance, high priorities, missing evidence and active repairs.
+5. Review each machine's evidence and constraints. Rules calculate priority and candidate windows. When available, Gemini chooses among allowed review actions for the first ten machines. Other suggestions follow the rules. A proposed window is provisional. Use Investigate evidence for a detailed report. The engineer can draft a repair request, which requires a separate approval.
+6. Monthly sensor checks compare the latest valid readings in the last seven days with earlier observations. Temperature, vibration, current and pressure use prior 1st and 99th percentiles. Isolation Forest evaluates paired temperature and vibration against at least 50 prior pairs. Alerts are inspection priorities, not failure probabilities. Verify unusual readings and incomplete coverage with an engineer.
+
+Live operations keeps its own journal. Stock and budget adjustments made there are applied to the published balances. Reconcile overlaps before importing a month containing the same transactions. Automatic reconciliation across these two sources is not provided.
+
+## Live operations
+
+Choose Live operations in the sidebar. Each plant has its own live dashboard. Updates saved here are separate from the historical charts, schedules and investigation approvals. Live indicators on the existing pages and the inbox refresh every ten seconds while open. No equipment is controlled by this software.
+
+1. In demo mode choose Maintenance Engineer, then Add data → Reading. Select M001 at Plant A, enter the measured temperature and vibration, and submit. Only administrators can import files. For imports, download the selected form's CSV template. Use the same headers in a CSV or the active sheet of an XLSX file. Preview before committing. The system uses the time of entry. Upload a maximum of 250 rows (2 MB). Identical records previously uploaded are rejected.
+2. Choose Repair and enter the machine, problem, proposed work, priority, estimated cost and downtime. For work without parts, leave the part blank with quantity zero. One active repair per machine. Sign out and change roles to simulate each review.
+3. Production confirms stock and records the downtime window. Budget and stock limits are enforced at approval. Open Inbox, expand the request, choose a decision and add notes. The Plant Manager can approve, reject, or request clarification after the checks. Authors cannot approve their own submissions.
+4. The engineer assigns an approved job to a plant technician. The technician opens Inbox, starts work and submits total hours, parts, actual cost including materials, readings and an optional JPEG/PNG. An independent engineer verifies new readings. High, unusual or unassessed readings reopen the job. Verification is a record in the simulation only.
+5. Available stock and budget begin with the final snapshot. Approval reserves resources. Verification releases the reservation and deducts actual usage. Enter stock counts before live reservations. Avoid recording a repair a second time as an expense. Maintenance Engineering requests budget increases and reviews purchase costs. Production requests and receives purchases.
+6. Use Records to view details or correct your own manual readings, inspections, expenses, suppliers or production entries. Administrators can correct eligible rows across roles. Activity lists the latest 200 visible events. Repair evidence stays attached to its request.
+7. Ask Chat about “live risk” or “ఈరోజు ఎన్ని మెషీన్లు రిపేర్ అయ్యాయి?” for a current summary. With Gemini enabled, live questions and selected operational values are sent to the configured provider. Set USE_GEMINI=0 to keep questions local.
+
+High means a sensor exceeds its machine's historical 99th percentile. Isolation Forest flags other unusual combinations. Neither result predicts a probability of failure. Newly registered machines with fewer than 50 valid paired historical samples remain unassessed. Their repairs cannot pass automatic reading checks without a baseline.
+
+### Optional employee sign-in
+
+Until you enroll, demo role selection or existing role keys remain active. Back up database/workflows.db before switching. From the project root, run the following once in PowerShell and enter the first administrator ID and password privately.
+
+```powershell
+.\.semantic\Scripts\python.exe -m backend.enrol
+```
+
+Reload the login page. Sign in as Administrator, then use Live operations → Employees to register staff. Each employee chooses their assigned role and enters their ID and password. Employee mode disables role-only login and X-Access. Plant restrictions apply to live operations. Historical views still follow the original role-based access policy. Existing demo entries remain in the same workflow database. Keep this simulation on localhost.
+
 ## Session and approval flow
 
-Start.bat generates random local reviewer keys in `database/roles.env` on first launch. Keep that file private. The default session is a Maintenance Engineer. To change roles, enter the value after the equals sign for the desired role in Settings. The key lives in session storage. Submit an investigation draft from Approval Centre with a reviewer name and reason. A Maintenance Manager or Administrator can approve, reject, request revision or escalate. Production Supervisor and Procurement Reviewer may escalate or request revision. A revision needs a new investigation. Review decisions only record a simulation. Changing source evidence invalidates old reviews on the next review or report check.
+Open /login or use Sign in on the home page. Choose a role and press Sign in. Technicians also select a roster ID. Sign out from the profile menu to change roles. Sessions are stored in server memory for up to eight hours and end on API restart.
 
-These are shared local role keys. Names are self-reported, and read APIs are accessible locally. This design requires real authentication and access controls before any shared deployment. Setting PW_MAINTENANCE_ENGINEER also restricts the default session to viewing. Settings from the existing .env override roles.env. See [.env.example](.env.example). Avoid sharing API keys or role keys with other users.
+| Role | Starting page | Access |
+|---|---|---|
+| Administrator | Dashboard | Every page, administrative data API, approvals and settings |
+| Plant Manager | Plant Overview | Operational views, engineering reports, budget and approval decisions |
+| Maintenance Engineer | AI Investigation | Investigations, maintenance, financial clearance, budgets and expenses |
+| Technician | My Tasks | Schedule for the selected technician ID |
+| Production Manager | Production Schedule | Production, inventory and purchasing |
+
+All roles have chat, with specialist roles limited to their operational context. Historical views are shared across plants. Managers and engineers share investigation records. The Plant Manager makes final repair decisions. Approval decisions remain simulated.
+
+**Local simulation only.** Before employee enrollment, anyone can select any role, including Administrator, by default. To require role keys set PW_REQUIRE_ROLE_KEYS=1 and configure PW_ADMINISTRATOR, PW_PLANT_MANAGER, PW_MAINTENANCE_ENGINEER, PW_PRODUCTION_MANAGER in the private .env file. Use PW_TECHNICIAN_T001 etc. for individual technicians. Missing keys block sign-in in this mode. Restart the API after changes. Existing X-Access integration keys remain supported. Role keys are not individual employee accounts. Keep the app on localhost.
 
 ## AI and retrieval
 
@@ -47,7 +105,7 @@ These are shared local role keys. Names are self-reported, and read APIs are acc
 
 ## Verification
 
-Run `python -m pytest tests -q` from the root with backend requirements installed. From frontend run `npm.cmd run build`, `npm.cmd test` and `node_modules\.bin\playwright.cmd test`. Playwright uses installed Edge and starts isolated servers on 5174 and 8011. Ensure the selected Python is on PATH. See [test and migration notes](TASKS.md), [architecture](ARCHITECTURE.md) and [API reference](API.md).
+Run `python -m pytest tests -q` from the root with backend requirements installed. From frontend run `npm.cmd run build` and `npm.cmd test`. See [test and migration notes](TASKS.md), [architecture](ARCHITECTURE.md) and [API reference](API.md).
 
 
 ## Gemini investigations

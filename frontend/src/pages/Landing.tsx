@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Activity,
+  Moon,
+  Sun,
   ArrowRight,
   ArrowUpRight,
   Boxes,
@@ -20,7 +22,7 @@ import { useQuery } from "@tanstack/react-query";
 import { api } from "../services/common";
 import "./landing.css";
 
-function FactoryView() {
+export function FactoryView() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const model = useRef<ReturnType<
     typeof import("../components/FactoryScene").factory
@@ -125,6 +127,7 @@ export default function Landing() {
     queryFn: () => api("snapshot"),
     retry: 1,
   });
+  const { dark, themeButton } = usePublicTheme();
   const [menu, toggle] = useState(false);
   const nav = (
     <>
@@ -153,7 +156,7 @@ export default function Landing() {
       timeZone: "UTC",
     });
   return (
-    <div className="pw-home">
+    <div className={dark ? "pw-home pw-night" : "pw-home"}>
       <div className="pw-bar">
         <div className="pw-wrap">
           <a className="pw-logo" href="#project" aria-label="Plantwise home">
@@ -168,9 +171,12 @@ export default function Landing() {
           >
             Explore <ChevronDown />
           </button>
-          <Link className="pw-toplink" to="/dashboard">
-            Dashboard <ArrowUpRight />
-          </Link>
+          <div className="pw-access">
+            {themeButton}
+            <Link className="pw-toplink" to="/login">
+              Sign in <ArrowUpRight />
+            </Link>
+          </div>
           {menu && <div className="pw-menu">{nav}</div>}
         </div>
       </div>
@@ -267,4 +273,31 @@ export default function Landing() {
       </div>
     </div>
   );
+}
+
+export function usePublicTheme() {
+  const [dark, setDark] = useState(() => {
+    const saved = localStorage.getItem("pwLandingTheme");
+    return saved
+      ? saved === "dark"
+      : matchMedia("(prefers-color-scheme: dark)").matches;
+  });
+  return {
+    dark,
+    themeButton: (
+      <button
+        className="pw-theme"
+        type="button"
+        aria-label="Dark mode"
+        aria-pressed={dark}
+        title={dark ? "Switch to light mode" : "Switch to dark mode"}
+        onClick={() => {
+          setDark(!dark);
+          localStorage.setItem("pwLandingTheme", dark ? "light" : "dark");
+        }}
+      >
+        {dark ? <Sun /> : <Moon />}
+      </button>
+    ),
+  };
 }

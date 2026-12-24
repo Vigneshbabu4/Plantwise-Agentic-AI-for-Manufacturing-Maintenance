@@ -1,0 +1,168 @@
+.fleet {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.fleetModes,
+.fleetStats,
+.fleetActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.fleetModes {
+  gap: 5px;
+  padding: 5px;
+  border-radius: 12px;
+  background: #e5edf7;
+  width: fit-content;
+}
+.fleetModes button,
+.fleetGo {
+  padding: 10px 15px;
+  border-radius: 9px;
+  gap: 8px;
+}
+.fleetModes [aria-pressed="true"] {
+  background: white;
+  color: #164ca1;
+  box-shadow: 0 1px 5px #13274220;
+}
+.fleet label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  min-width: 0;
+}
+.fleet input,
+.fleet select {
+  width: 100%;
+  min-width: 0;
+  font-weight: 400;
+}
+.fleet .panelhead select {
+  width: auto;
+  max-width: 55%;
+}
+.fleetInputs,
+.fleetSteps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+.fleet p {
+  color: #52647b;
+  line-height: 1.55;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.fleetGo,
+.fleetGo:hover {
+  background: #155aca;
+  color: white;
+}
+.fleetSteps > div {
+  position: relative;
+  display: grid;
+  gap: 7px;
+  padding: 16px;
+  background: #f2f6fc;
+  border-radius: 12px;
+  border: 1px solid #dae5f3;
+}
+.fleetSteps svg {
+  color: #2760bd;
+}
+.fleetSteps svg:nth-of-type(2) {
+  position: absolute;
+  right: 10px;
+  top: 16px;
+}
+.fleetSteps.done > div,
+.fleetBadge,
+.fleetStats {
+  background: #edf9f6;
+  color: #096656;
+}
+.fleetSteps.done svg {
+  color: #107763;
+}
+.fleetSteps.working > div {
+  animation: flow 1s alternate infinite;
+}
+.fleetSteps > div:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.fleetSteps > div:nth-child(3) {
+  animation-delay: 0.4s;
+}
+.fleetSteps > div:nth-child(4) {
+  animation-delay: 0.6s;
+}
+@keyframes flow {
+  to {
+    background: #d6eaff;
+  }
+}
+.fleetBadge,
+.fleetStats {
+  padding: 9px 13px;
+  border-radius: 10px;
+}
+.fleetStats {
+  margin-bottom: 14px;
+}
+.fleet [role="alert"] {
+  color: #a23810;
+  background: #fff3ea;
+  padding: 12px;
+}
+.fleetActions a {
+  color: #175dc0;
+}
+.fleet summary {
+  padding: 10px 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fleetSteps.working > div {
+    animation: none;
+  }
+}
+.shiftView {
+  margin: 18px 0;
+}
+.shiftScroll {
+  overflow: auto;
+  max-height: 315px;
+  margin: 10px 0;
+}
+.shiftGrid {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  color: #143d43;
+  font-variant-numeric: tabular-nums;
+}
+.shiftGrid span,
+.shiftGrid strong {
+  background: #f0f5fa;
+  padding: 9px;
+  border-radius: 6px;
+  text-align: center;
+}
+.shiftGrid strong {
+  position: sticky;
+  left: 0;
+  background: #e5eef8;
+  color: #214467;
+}
+.fleet section {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.fleetSteps > div:last-child {
+  background: #ebf2ff;
+  color: #224e95;
+}

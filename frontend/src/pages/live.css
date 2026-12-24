@@ -1,0 +1,128 @@
+.live,
+.live form,
+.live label {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.live label {
+  gap: 6px;
+  font-weight: 550;
+  color: #40556c;
+}
+.live form,
+.live section > label,
+.liveJob {
+  margin-top: 16px;
+}
+.live input,
+.live select {
+  width: 100%;
+  min-width: 0;
+  font-weight: 400;
+}
+.liveGrid,
+.liveStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(195px, 100%), 1fr));
+  gap: 14px;
+}
+.liveStats div,
+.liveStrip {
+  background: white;
+  border: 1px solid #dbe5ef;
+  border-radius: 12px;
+  padding: 16px;
+}
+.liveStats strong {
+  display: block;
+  font-size: 24px;
+  letter-spacing: -0.6px;
+}
+.liveStrip,
+.liveTabs,
+.liveJob summary,
+.livePrimary,
+.liveLink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.liveStrip {
+  background: #effaf7;
+  color: #116c61;
+}
+.liveStrip svg:last-child,
+.liveTabs > select {
+  margin-left: auto;
+}
+.liveStrip span,
+.liveStats span {
+  font-size: 13px;
+  color: #486178;
+}
+.liveTabs select,
+.live .panelhead select {
+  width: auto;
+}
+.liveTabs button,
+.livePrimary {
+  padding: 10px 14px;
+  border-radius: 9px;
+  justify-self: start;
+}
+.liveTabs .selected,
+.livePrimary,
+.livePrimary:hover {
+  background: #135ace;
+  color: white;
+}
+.liveJob {
+  border-top: 1px solid #dfe8f0;
+  padding: 14px 0;
+}
+.liveJob summary {
+  font-weight: 600;
+}
+.liveJob summary:before {
+  content: "+";
+}
+.liveJob[open] summary:before {
+  content: "−";
+}
+.liveJob b {
+  color: #125ca8;
+  background: #edf6ff;
+  padding: 5px 9px;
+  border-radius: 8px;
+}
+.liveJob em,
+.live [role="alert"] {
+  color: #aa411c;
+}
+.liveLink,
+.live p,
+.liveJob input[type="file"] {
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.liveBell {
+  position: relative;
+}
+.liveBell b {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #b93824;
+  color: white;
+  border-radius: 20px;
+  font-size: 11px;
+  padding: 1px 5px;
+}
+.live section,
+.live details {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

@@ -47,23 +47,12 @@ def runrow(id):
     return rows[0]
 
 
-def actor(x_access: str = Header("")):
-    for role in [
-        "Administrator",
-        "Maintenance Manager",
-        "Production Supervisor",
-        "Procurement Reviewer",
-        "Maintenance Engineer",
-    ]:
-        name = role.upper().replace(" ", "_")
-        token = os.getenv("PW_" + name)
-        if token and secrets.compare_digest(token.encode(), x_access.encode()):
-            return role, os.getenv("NAME_" + name, role)
-    if x_access:
-        raise HTTPException(403, "Invalid role key")
-    if os.getenv("PW_MAINTENANCE_ENGINEER"):
-        return "Viewer", "Local viewer"
-    return "Maintenance Engineer", "Local engineer"
+from fastapi import Request as HTTPRequest
+
+
+def actor(request: HTTPRequest):
+    user = request.state.user
+    return user["role"], user["name"]
 
 
 def version():

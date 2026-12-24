@@ -1,0 +1,89 @@
+.release {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.release p {
+  margin: 12px 0 18px;
+  color: #486178;
+}
+.release label {
+  font-weight: 600;
+}
+.release input {
+  margin: 6px;
+}
+.release .drop {
+  margin: 18px 0;
+  border: 1px dashed #93b4d6;
+  border-radius: 14px;
+  background: #f5f9ff;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 24px;
+  cursor: pointer;
+}
+.drop svg {
+  width: 32px;
+  height: 32px;
+  color: #1764bf;
+}
+.drop span,
+.release details {
+  font-weight: 400;
+  color: #45617a;
+}
+.release .fileList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  gap: 10px;
+}
+.release .fileList a {
+  color: #1764bf;
+}
+.release .publish {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #175ac5;
+  color: white;
+  border-radius: 9px;
+  padding: 11px 18px;
+  margin: 18px 14px 0 0;
+}
+.release [role="alert"] {
+  color: #ae331b;
+}
+.release h3 {
+  margin: 18px 0 8px;
+}
+.release input[type="file"] {
+  max-width: 100%;
+}
+.manager-chat .planCard {
+  border-top: 1px solid #ccdae9;
+  margin: 12px 0;
+  padding: 10px 0;
+  white-space: normal;
+}
+.manager-chat .planCard summary {
+  font-weight: 650;
+  color: #13599e;
+}
+.manager-chat .planCard p {
+  margin: 6px 0;
+}
+.manager-chat .planCard a {
+  display: inline-flex;
+  margin: 8px 16px 0 0;
+  color: #13599e;
+}
+.manager-chat .planHint {
+  color: #145b7d;
+  background: #eaf6fe;
+  padding: 8px 12px;
+  border-radius: 8px;
+  white-space: normal;
+  text-align: left;
+}

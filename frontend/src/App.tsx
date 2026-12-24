@@ -9,6 +9,7 @@ import {
   useNavigate,
 } from "react-router-dom";
 import {
+  Activity,
   MessageCircle,
   Factory,
   LayoutDashboard,
@@ -30,14 +31,17 @@ import {
   Settings,
   PanelLeft,
   Search,
-  Bell,
+  Archive,
   Clock3,
   ChevronDown,
   Menu,
   X,
 } from "lucide-react";
 import { Context, useData, Loading, Row, Facts, api } from "./services/common";
+import { Imports } from "./pages/Imports";
+import { Live, LiveStrip, LiveBell, useLive } from "./pages/Live";
 import { ManagerChat } from "./pages/Manager";
+import { Login, Tasks, SignOut } from "./pages/Login";
 import Landing from "./pages/Landing";
 import { Overview, Profile } from "./pages/Overview";
 import { Operations } from "./pages/Operations";
@@ -51,6 +55,8 @@ const groups = [
   "Administration",
 ];
 const items: [string, string, typeof LayoutDashboard, number][] = [
+  ["live", "Live operations", Activity, 0],
+  ["tasks", "My Tasks", ClipboardCheck, 0],
   ["dashboard", "Dashboard", LayoutDashboard, 0],
   ["plants", "Plant Overview", Building2, 0],
   ["chat", "Manager Chat", MessageCircle, 1],
@@ -67,6 +73,7 @@ const items: [string, string, typeof LayoutDashboard, number][] = [
   ["history", "Investigation History", History, 3],
   ["reports", "Reports", Files, 3],
   ["approvals", "Approval Centre", ClipboardCheck, 4],
+  ["imports", "Monthly upload", Database, 4],
   ["quality", "Data Quality", Database, 4],
   ["settings", "Settings", Settings, 4],
 ];
@@ -95,7 +102,9 @@ class Boundary extends Component<{ children: ReactNode }, { error: string }> {
     );
   }
 }
-function Content() {
+function Content({ session }: { session: Row }) {
+  const allowed = (key: string) => session.pages.includes(key);
+  const full = allowed("machines");
   const loc = useLocation(),
     nav = useNavigate(),
     page = loc.pathname.split("/")[1];
@@ -108,6 +117,7 @@ function Content() {
     [q, set] = useState(""),
     [pop, show] = useState(""),
     [toast, msg] = useState("");
+  const live = useLive(plant);
   const meta = useData("plants"),
     user = useData("profile"),
     results = useData(q ? "machines?size=6&q=" + encodeURIComponent(q) : ""),
@@ -115,6 +125,8 @@ function Content() {
       pop === "alerts" ? "dashboard/summary?plant=" + plant : "",
     );
   if (!meta || !user) return <Loading />;
+  if (!allowed(page) && page !== "updates")
+    return <Navigate replace to={"/" + session.home} />;
   const notify = (x: string) => {
     msg(x);
     setTimeout(() => msg(""), 4000);
@@ -156,7 +168,16 @@ function Content() {
   const about = <PanelAbout team={user.team} />;
   return (
     <Context.Provider
-      value={{ plant, span, params, notify, gemini: user.gemini }}
+      value={{
+        plant,
+        span,
+        params,
+        notify,
+        gemini: user.gemini,
+        full,
+        role: user.role,
+        allowed,
+      }}
     >
       <div
         className={"shell " + (small ? "compact " : "") + (open ? "open" : "")}
@@ -173,25 +194,28 @@ function Content() {
             <Factory />
             <span>Plantwise</span>
           </Link>
-          {groups.map((g, i) => (
-            <div key={g}>
-              <h4>{g}</h4>
-              {items
-                .filter((x) => x[3] === i)
-                .map(([url, title, Icon]) => (
-                  <NavLink
-                    title={title}
-                    key={url}
-                    to={"/" + url}
-                    end={!url}
-                    onClick={() => toggle(false)}
-                  >
-                    <Icon />
-                    <span>{title}</span>
-                  </NavLink>
-                ))}
-            </div>
-          ))}
+          {groups.map(
+            (g, i) =>
+              items.some((x) => x[3] === i && allowed(x[0])) && (
+                <div key={g}>
+                  <h4>{g}</h4>
+                  {items
+                    .filter((x) => x[3] === i && allowed(x[0]))
+                    .map(([url, title, Icon]) => (
+                      <NavLink
+                        title={title}
+                        key={url}
+                        to={"/" + url}
+                        end={!url}
+                        onClick={() => toggle(false)}
+                      >
+                        <Icon />
+                        <span>{title}</span>
+                      </NavLink>
+                    ))}
+                </div>
+              ),
+          )}
         </nav>
         <div className="workspace">
           <header>
@@ -210,21 +234,25 @@ function Content() {
               <Menu />
             </button>
             <div className="global">
-              <label className="search">
-                <Search />
-                <input
-                  value={q}
-                  placeholder="Search machines…"
-                  onChange={(e) => set(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Escape") set("");
-                    if (e.key === "Enter" && results?.items.length) {
-                      nav("/machines/" + results.items[0].equipment_id);
-                      set("");
-                    }
-                  }}
-                />
-              </label>
+              {full ? (
+                <label className="search">
+                  <Search />
+                  <input
+                    value={q}
+                    placeholder="Search machines…"
+                    onChange={(e) => set(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Escape") set("");
+                      if (e.key === "Enter" && results?.items.length) {
+                        nav("/machines/" + results.items[0].equipment_id);
+                        set("");
+                      }
+                    }}
+                  />
+                </label>
+              ) : (
+                <span className="role-name">{user.role}</span>
+              )}
               {q && (
                 <div className="popup">
                   {results?.items.map((x: Row) => (
@@ -242,14 +270,18 @@ function Content() {
             </div>
             <div className="snapshot">
               <Clock3 />
-              Historical simulation
+              {page === "live" ? "Live records" : "Historical simulation"}
             </div>
-            <button
-              aria-label="Notifications"
-              onClick={() => show(pop === "alerts" ? "" : "alerts")}
-            >
-              <Bell />
-            </button>
+            <LiveBell data={live.data} />
+            {full && (
+              <button
+                aria-label="Historical alerts"
+                title="Historical alerts"
+                onClick={() => show(pop === "alerts" ? "" : "alerts")}
+              >
+                <Archive />
+              </button>
+            )}
             <button
               className="avatar"
               aria-label="Profile"
@@ -265,8 +297,11 @@ function Content() {
                 {pop === "user" ? (
                   <>
                     <b>{user.name}</b>
-                    {user.role}
-                    <Link to="/settings">Settings</Link>
+                    {user.name !== user.role && user.role}
+                    {allowed("settings") && (
+                      <Link to="/settings">Settings</Link>
+                    )}
+                    <SignOut />
                     <Link to="/about">About Plantwise</Link>
                   </>
                 ) : (
@@ -293,14 +328,20 @@ function Content() {
               <div>
                 <h1>{name}</h1>
                 <p>
-                  Historical simulation ·{" "}
-                  {new Date(meta.last).toLocaleDateString("en-GB", {
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric",
-                    timeZone: "UTC",
-                  })}{" "}
-                  · IST
+                  {page === "live" ? (
+                    "Operational simulation · Refreshes every 10 seconds"
+                  ) : (
+                    <>
+                      Historical simulation ·{" "}
+                      {new Date(meta.last).toLocaleDateString("en-GB", {
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric",
+                        timeZone: "UTC",
+                      })}{" "}
+                      · IST
+                    </>
+                  )}
                 </p>
               </div>
               <div className="filters">
@@ -368,6 +409,17 @@ function Content() {
                 Condition and resource counts reflect the final snapshot.
               </small>
             )}
+            {[
+              "dashboard",
+              "tasks",
+              "budget",
+              "production",
+              "inventory",
+              "plants",
+              "investigate",
+              "approvals",
+              "risk",
+            ].includes(page) && <LiveStrip data={live.data} />}
             <Boundary
               key={
                 loc.pathname +
@@ -375,6 +427,9 @@ function Content() {
               }
             >
               <Routes>
+                <Route path="/imports" element={<Imports />} />
+                <Route path="/live" element={<Live />} />
+                <Route path="/tasks" element={<Tasks />} />
                 <Route path="/chat" element={<ManagerChat />} />
                 <Route
                   path="/updates"
@@ -396,7 +451,10 @@ function Content() {
                 />
                 {items
                   .slice(1)
-                  .filter((x) => !["settings", "chat"].includes(x[0]))
+                  .filter(
+                    (x) =>
+                      !["tasks", "settings", "chat", "imports"].includes(x[0]),
+                  )
                   .map(([k]) => (
                     <Route
                       key={k}
@@ -430,30 +488,7 @@ function Content() {
                             observation: meta.observed,
                           }}
                         />
-                        <form
-                          className="ask"
-                          onSubmit={async (e) => {
-                            e.preventDefault();
-                            const old = sessionStorage.access || "";
-                            sessionStorage.access = new FormData(
-                              e.currentTarget,
-                            ).get("token");
-                            try {
-                              await api("profile");
-                              location.reload();
-                            } catch {
-                              sessionStorage.access = old;
-                              notify("Invalid role key");
-                            }
-                          }}
-                        >
-                          <input
-                            name="token"
-                            type="password"
-                            placeholder="Role key · blank for default"
-                          />
-                          <Button>Change session</Button>
-                        </form>
+                        <SignOut />
                       </section>
                       {about}
                     </>
@@ -485,10 +520,19 @@ function PanelAbout({ team }: { team: string }) {
     </section>
   );
 }
+function SessionGate() {
+  const session = useData("auth/session");
+  const path = useLocation().pathname;
+  if (!session) return <Loading />;
+  if (!session.user) return <Login session={session} />;
+  if (path === "/login")
+    return <Navigate to={"/" + session.user.home} replace />;
+  return <Content session={session.user} />;
+}
 export default function App() {
   const path = useLocation().pathname;
   useEffect(() => {
     if (!window.location.hash) window.scrollTo(0, 0);
   }, [path]);
-  return <Boundary>{path === "/" ? <Landing /> : <Content />}</Boundary>;
+  return <Boundary>{path === "/" ? <Landing /> : <SessionGate />}</Boundary>;
 }
