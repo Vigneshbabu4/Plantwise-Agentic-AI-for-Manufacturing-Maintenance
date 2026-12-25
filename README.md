@@ -124,7 +124,7 @@ Open [05_Plantwise_Complete_Walkthrough.ipynb](notebooks/05_Plantwise_Complete_W
 The walkthrough loads all 14 local CSVs and checks the app database, dashboard calculations and four model evaluations. No Gemini key or running server is required. The combined notebook includes the seven-day interactive workload chart and the original baseline experiment. Set export_reports to True to regenerate reports/dataset_summary.csv and reports/baseline.csv. The separate refresh_app_metrics switch updates models/evaluation.json using the backend evaluator. Leave both switches false for normal exploration. Keep personal notes and secrets out of the downloadable notebook.
 
 
-## Manager Chat
+## PlantBot
 
 Open /chat or choose Ask Plantwise. Select English, తెలుగు or हिन्दी. The microphone fills an editable question. Voice input enables spoken replies, which you can turn off. Use Listen to replay a message. Browser recognition may use online services. The alternate recording button sends up to 25 seconds to Gemini for transcription. When no matching browser voice exists, Gemini can read the answer. Browser permissions, provider availability and quota affect audio. Questions and limited machine context can go to Gemini. Do not provide secrets. The last 40 turns stay in session storage. New chat clears the thread. High-risk lists come from the local fleet rules and include ties.
 
