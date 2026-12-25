@@ -60,9 +60,9 @@ def context_series(i):
 
 
 def retrieve(i):
-    from ..services.knowledge import search_docs
+    from ..services.knowledge import local_evidence
 
-    return search_docs(i.machine, i.question)
+    return local_evidence(i.machine if i.scope == "machine" else "", i.question)
 
 
 def scope_rows(i):
@@ -182,12 +182,12 @@ def choose(s):
     p = plan(
         dict(
             question=i.question,
-            model=not gemini.enabled() and os.getenv("USE_OLLAMA") == "1",
+            model=False,
         )
     )
     if p["mode"] == "Restricted":
         raise ValueError("Restricted")
-    picks = {0, 2, 8, 9, 10, 11, 13}
+    picks = {0, 2, 4, 8, 9, 10, 11, 13}
     if re.search("downtime|failure|risk|attention", i.question, re.I):
         picks.add(3)
     if machine(i.machine)["health"] != "Stable":
@@ -206,23 +206,6 @@ def choose(s):
             reason = gemini.unavailable(error)
             log(s["id"], "Gemini tool selection", reason)
             p["mode"] = "Offline rules · " + reason
-    elif os.getenv("HOSTED_MODEL") and os.getenv("OPENAI_API_KEY"):
-        try:
-            from langchain_openai import ChatOpenAI
-
-            llm = ChatOpenAI(model=os.getenv("HOSTED_MODEL"), timeout=12, max_retries=0)
-            answer = llm.invoke(
-                "Return a JSON array of relevant tool names from "
-                + str(names)
-                + " for: "
-                + i.question
-            )
-            picks.update(
-                names.index(x) for x in json.loads(answer.content) if x in names
-            )
-            p["mode"] = "Hosted + rules"
-        except Exception:
-            p["mode"] = "Hosted unavailable · rules"
     selected = [names[n] for n in sorted(picks)]
     log(s["id"], "planning", "Complete", selected)
     return dict(picks=selected, mode=p["mode"])
@@ -331,7 +314,7 @@ def finish(s):
                 facts.append(
                     f"Historical downtime {r['downtime_hours']} hours. Estimated work cost INR {r['cost_inr']}."
                 )
-            explanation = gemini.explain(i.question, facts)
+            explanation = gemini.explain(i.question, facts, ev(4))
             log(s["id"], "Gemini explanation", "Complete")
         except Exception as error:
             log(s["id"], "Gemini explanation", gemini.unavailable(error))

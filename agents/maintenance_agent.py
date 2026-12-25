@@ -1,4 +1,4 @@
-import re,json,urllib.request,sqlite3
+import re,json,sqlite3
 from typing import TypedDict
 
 
@@ -23,19 +23,6 @@ def plan(s):
         return dict(mode='Restricted',pending=[],results={'Review':'No machinery control or operating clearance. Refer the request to an authorised engineer.'})
     picks=[k for k,v in tools.items() if re.search(v,q)]
     mode='Offline rules'
-    if s.get('model'):
-        try:
-            body=json.dumps(dict(model='llama3.2:3b',stream=False,format='json',options={'temperature':0,'num_predict':80},
-                prompt='Select relevant tools from Sensors, History, Parts, Planning, Documents. Return JSON {"tools":["History"]} or other valid list for this question: '+q)).encode()
-            req=urllib.request.Request('http://127.0.0.1:11434/api/generate',body,{'Content-Type':'application/json'})
-            with urllib.request.urlopen(req,timeout=25) as f:
-                names=json.loads(json.load(f)['response'])['tools']
-            valid=[k for k in tools if k in names]
-            if not valid: raise ValueError()
-            picks=list(dict.fromkeys(picks+valid))
-            mode='Ollama + rules'
-        except Exception:
-            mode='Offline fallback · local model unavailable or invalid output'
     if not picks or re.search('full|investigat|overall',q):picks=list(tools)
     return dict(mode=mode,pending=picks,results={})
 

@@ -1,3 +1,4 @@
+import { DocumentEvidence } from "../components/DocumentEvidence";
 import { InvestigationModes } from "./Fleet";
 import { useState } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
@@ -391,6 +392,9 @@ export function Workflow({ page }: { page: string }) {
                 <p>{active.explanation}</p>
               </>
             )}
+            <DocumentEvidence
+              data={active.evidence?.retrieve_technical_documents?.evidence}
+            />
             <h3>Recorded findings</h3>
             <p>{active.summary}</p>
             <p>{active.possible_explanations}</p>

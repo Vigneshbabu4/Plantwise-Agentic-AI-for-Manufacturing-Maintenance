@@ -1,3 +1,4 @@
+import { DocumentEvidence } from "../components/DocumentEvidence";
 import { Allocation } from "../components/Equipment";
 import { useState, ReactNode } from "react";
 import { Link } from "react-router-dom";
@@ -357,6 +358,7 @@ export function Planner() {
               {p.order.kind} · {p.order.plant || "All plants"} · {p.order.start}{" "}
               to {p.order.end} · {p.source} selected “{p.method}”
             </p>
+            <DocumentEvidence data={p.documents} />
             <div className="fleetStats">
               <strong>
                 {p.order.units - p.shortfall} / {p.order.units} units planned

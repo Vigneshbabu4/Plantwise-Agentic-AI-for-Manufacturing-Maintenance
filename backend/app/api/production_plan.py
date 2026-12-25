@@ -195,6 +195,9 @@ def listing(request: Request):
     scope = user.get("plant", "")
     with journal() as (db, _):
         records = [p for p in plans(db) if not scope or p["order"]["plant"] == scope]
+    if "knowledge" not in user.get("pages", []):
+        for record in records:
+            record.pop("documents", None)
     return dict(
         records=records,
         types=sorted({r["equipment_type"] for r in d.equipment}),
@@ -215,11 +218,23 @@ def propose(order: Order, request: Request):
     )
     require(len(order.goal.strip()) >= 3, "Describe the production work")
     method, source = strategy(order.goal)
+    documents = None
+    if "knowledge" in user.get("pages", []):
+        from ..services.knowledge import local_evidence
+        documents = local_evidence("", order.goal + " production schedule", order.kind)
+        if documents["citations"] and gemini.enabled():
+            try:
+                note = gemini.explain(order.goal, ["Equipment category: " + order.kind], documents)
+                if "[D" in note:
+                    documents.update(summary=note, generation="Gemini")
+            except Exception:
+                pass  # Retain cited extracts. Document text cannot set allocation rules.
     with lock, journal(True) as (db, rows):
         prior = plans(db)
         result = allocate(order, method, rows, prior)
         p = dict(
             **result,
+            documents=documents,
             id=(prior[0]["id"] + 1 if prior else 1),
             order=order.model_dump(mode="json"),
             method=method,

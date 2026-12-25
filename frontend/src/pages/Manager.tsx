@@ -1,3 +1,4 @@
+import { DocumentEvidence } from "../components/DocumentEvidence";
 import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Mic, Send, Volume2, Square, MessageCircle, Plus } from "lucide-react";
@@ -334,6 +335,7 @@ export function ManagerChat() {
                   PlantBot · {m.source} · {m.as_of} {m.plant}
                 </small>
                 {m.answer}
+                <DocumentEvidence data={m.documents} />
                 {m.plan?.map((r: Row) => (
                   <details key={r.machine} className="planCard">
                     <summary>

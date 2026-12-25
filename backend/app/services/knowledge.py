@@ -172,8 +172,8 @@ def rank(items, q):
     return mode, [x for x in hits if words(q) & words(x["passage"])][:5]
 
 
-def search_docs(mid, q):
-    r = machine(mid)
+def search_docs(mid, q, *, category=""):
+    r = machine(mid) if mid else dict(equipment_type=category, manufacturer="", model="")
     items = []
     excluded = []
     for doc in documents():
@@ -226,6 +226,8 @@ def search_docs(mid, q):
                 )
             )
     mode, hits = rank(chunks, q) if chunks else ("No documents", [])
+    if not mid:
+        return dict(mode=mode, manual="General references only", citations=hits, excluded=len(excluded))
     return dict(
         mode=mode,
         manual=(
@@ -246,3 +248,43 @@ def search_docs(mid, q):
 @router.post("/search")
 def search(body: Search):
     return search_docs(body.machine, body.question)
+
+def local_evidence(mid, question, category=""):
+    """Generate a cited extractive answer locally. Never execute document text."""
+    try:
+        result = search_docs(mid, question, category=category)
+    except Exception:
+        return dict(mode="Unavailable", manual="Document search unavailable", citations=[])
+
+    def terms(text):
+        return set(re.findall(r"\w{3,}", text.casefold())) - {
+            "the", "what", "why", "how", "and", "from", "can", "for", "with",
+            "are", "this", "that", "does", "which", "machine", "about", "should"
+        }
+
+    query = terms(question)
+    ranked = []
+    seen = set()
+    for hit in result["citations"]:
+        for sentence in re.split(r"(?<=[.!?।])\s+|\n+", hit["passage"]):
+            text = sentence.strip()
+            score = len(query & terms(text))
+            if hit["status"] != "Approved" and (text.startswith("DEMO-") or not score):
+                continue
+            if not text or text in seen or (not score and "Chroma" not in result["mode"]):
+                continue
+            seen.add(text)
+            ranked.append((hit["status"] == "Approved", score, hit, text))
+    ranked.sort(key=lambda row: row[:2], reverse=True)
+    citations, lines = [], []
+    for approved, _, hit, text in ranked:
+        if any(c["id"] == hit["id"] and c["passage"] == hit["passage"] for c in citations):
+            continue
+        ref = "D" + str(len(citations)+1)
+        citations.append(dict(hit, ref=ref))
+        label = "Approved reference" if approved else "Classroom example"
+        lines.append(f'{label} [{ref}] “{text[:350]}{"…" if len(text)>350 else ""}”')
+        if len(citations) == 4:
+            break
+    result.update(citations=citations, summary=" ".join(lines[:2]), generation="Local excerpts")
+    return result

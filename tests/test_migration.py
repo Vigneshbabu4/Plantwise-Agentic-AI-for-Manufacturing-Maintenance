@@ -277,3 +277,66 @@ def test_monthly(tmp_path, monkeypatch):
         data.refresh()
         review.snapshot.cache_clear()
         routes.quality.cache_clear()
+
+
+def test_local_rag_across_chat_and_investigation(monkeypatch):
+    from backend.app.services import knowledge
+    uploaded = client.post(
+        "/api/knowledge/upload",
+        files={"file": ("motor.md", b"Scoring marks are documented in the bearing log.")},
+        data=dict(kind="Manual", model="MX200", source="Motor reference",
+                  section="Bearing", version="1", effective="2026-10-01", status="Approved"),
+        headers={"X-Access": "test-admin"},
+    )
+    assert uploaded.status_code == 200
+    question = "M001 bearing scoring"
+    chat = client.post("/api/chat", json={"text": question}).json()
+    run = client.post("/api/investigations", json={"machine":"M001","question":question}).json()
+    report = client.get("/api/investigations/" + run["id"]).json()
+    for docs in [chat["documents"], report["evidence"]["retrieve_technical_documents"]["evidence"]]:
+        assert "Scoring marks" in docs["summary"] and "[D1]" in docs["summary"]
+        assert docs["citations"][0]["source"] == "Motor reference"
+    assert not knowledge.local_evidence("M003", question)["citations"]
+    assert not knowledge.local_evidence("", question)["citations"]
+    client.post("/api/auth/login",json={"role":"Production Manager"})
+    assert "documents" not in client.post("/api/chat", json={"text":question}).json()
+
+
+def test_gemini_paragraph_and_sources(monkeypatch):
+    from backend.app.services import gemini, knowledge
+    docs = {"citations":[dict(ref="D1", status="Approved", passage="bearing marks")]}
+    monkeypatch.setattr(knowledge, "local_evidence", lambda *_: docs)
+    monkeypatch.setattr(gemini, "enabled", lambda: True)
+    calls = []
+    def generate(instruction, payload, schema):
+        calls.append((instruction, payload))
+        if "explanation" in schema["properties"]:
+            return {"explanation":"The reference describes bearing marks [D1]."}
+        return {"answer":"M001 is a motor.\n\nThe reference describes bearing marks [D1]."}
+    monkeypatch.setattr(gemini, "generate", generate)
+    reply = client.post("/api/chat", json={"text":"Describe M001 bearing marks"}).json()
+    assert reply["answer"] == "M001 is a motor. The reference describes bearing marks [D1]."
+    assert calls[0][1]["records"]["machine"]["model"] == "MX200"
+    assert "one natural paragraph" in calls[0][0]
+    assert "[D1]" in gemini.explain("bearing", ["motor"], docs)
+    assert all(payload["references"][0]["passage"] == "bearing marks" for _,payload in calls)
+    with pytest.raises(ValueError):
+        gemini.paragraph("Unknown [D9]", docs["citations"])
+
+def test_plantbot_factual_questions(monkeypatch):
+    from backend.app.services import gemini, knowledge
+    calls = []
+    monkeypatch.setattr(gemini, "enabled", lambda: True)
+    monkeypatch.setattr(gemini, "generate", lambda *args: calls.append("generation"))
+    monkeypatch.setattr(knowledge, "local_evidence", lambda *args: calls.append("retrieval"))
+    def ask(text):
+        result = client.post("/api/chat", json={"text":text}).json()
+        assert not result.get("documents")
+        return result
+    risk = ask("Which machines have the highest risk?")
+    assert len(risk["machines"]) == 7 and "M001 (Motor)" in risk["answer"]
+    assert "3 plants (PA, PB, PC)" in ask("how may plants we have")["answer"]
+    answer = ask("how many spare parts we have")["answer"]
+    assert all(n in answer for n in ("108", "4,487", "1,116", "3,371"))
+    assert ask("How many spare parts in Plant B?")["plant"] == "PB"
+    assert not calls
