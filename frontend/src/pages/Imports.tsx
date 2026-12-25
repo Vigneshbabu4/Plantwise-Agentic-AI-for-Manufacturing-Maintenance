@@ -65,7 +65,7 @@ function Release({ catalog, last }: { catalog: Row; last: string }) {
             maintenance reminders.
           </p>
           <Link to="/chat" className="publish">
-            Open Manager Chat <ArrowRight />
+            Open PlantBot <ArrowRight />
           </Link>
           <button
             onClick={() => {

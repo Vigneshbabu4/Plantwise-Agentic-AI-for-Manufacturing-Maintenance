@@ -1,3 +1,4 @@
+import { Equipment, PartView } from "../components/Equipment";
 import { ProductionSummary, Planner } from "./Fleet";
 import { useState } from "react";
 import { BookOpen } from "lucide-react";
@@ -122,6 +123,7 @@ export function Operations({ page }: { page: string }) {
               <Plot rows={data.risk} ring />
             </Panel>
           </div>
+          <Equipment map key={plant} />
           {list("Plant equipment", "machines?" + params)}
         </>
       ) : (
@@ -233,6 +235,7 @@ export function Operations({ page }: { page: string }) {
             Available stock excludes reservations. Clear the plant filter for
             cross-plant checks.
           </p>
+          <PartView key={plant} />
           {list("Stock by compatible model", "inventory?plant=" + plant)}
           {list("Purchase orders", "orders?plant=" + plant)}
         </>

@@ -1,3 +1,4 @@
+import { Allocation } from "../components/Equipment";
 import { useState, ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -369,7 +370,12 @@ export function Planner() {
                   : "No available shifts"}
               </span>
             </div>
-            {p.slots.length > 0 && <Timeline plan={p} />}
+            {p.slots.length > 0 && (
+              <>
+                <Allocation plan={p} />
+                <Timeline plan={p} />
+              </>
+            )}
             {p.slots.length > 0 && (
               <Table
                 key={p.id}

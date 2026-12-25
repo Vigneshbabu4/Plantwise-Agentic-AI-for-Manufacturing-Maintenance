@@ -1,7 +1,0 @@
-,value
-train_rows,1950.0
-test_rows,3120.0
-positive_windows,306.0
-prevalence,0.09807692307692308
-average_precision,0.10479387095338535
-roc_auc,0.5115900423187517

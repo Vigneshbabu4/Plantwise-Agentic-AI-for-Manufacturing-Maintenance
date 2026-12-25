@@ -42,6 +42,7 @@ import { Imports } from "./pages/Imports";
 import { Live, LiveStrip, LiveBell, useLive } from "./pages/Live";
 import { ManagerChat } from "./pages/Manager";
 import { Login, Tasks, SignOut } from "./pages/Login";
+import PlantBot from "./components/PlantBot";
 import Landing from "./pages/Landing";
 import { Overview, Profile } from "./pages/Overview";
 import { Operations } from "./pages/Operations";
@@ -59,7 +60,7 @@ const items: [string, string, typeof LayoutDashboard, number][] = [
   ["tasks", "My Tasks", ClipboardCheck, 0],
   ["dashboard", "Dashboard", LayoutDashboard, 0],
   ["plants", "Plant Overview", Building2, 0],
-  ["chat", "Manager Chat", MessageCircle, 1],
+  ["chat", "PlantBot", MessageCircle, 1],
   ["investigate", "AI Investigation", ScanSearch, 1],
   ["risk", "Risk Assessment", ShieldCheck, 1],
   ["predictive", "Predictive Maintenance", ChartSpline, 1],
@@ -499,6 +500,9 @@ function Content({ session }: { session: Row }) {
             </Boundary>
           </main>
         </div>
+        {allowed("chat") && page !== "chat" && !open && (
+          <PlantBot page={page} params={full ? params : undefined} />
+        )}
         {toast && (
           <div role="status" className="toast">
             {toast}
@@ -534,5 +538,16 @@ export default function App() {
   useEffect(() => {
     if (!window.location.hash) window.scrollTo(0, 0);
   }, [path]);
-  return <Boundary>{path === "/" ? <Landing /> : <SessionGate />}</Boundary>;
+  return (
+    <Boundary>
+      {path === "/" ? (
+        <>
+          <Landing />
+          <PlantBot />
+        </>
+      ) : (
+        <SessionGate />
+      )}
+    </Boundary>
+  );
 }

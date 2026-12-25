@@ -1,3 +1,4 @@
+import { Equipment, MachineView, PartView } from "../components/Equipment";
 import { ProductionSummary } from "./Fleet";
 import { useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
@@ -85,6 +86,7 @@ export function Overview() {
           );
         })}
       </div>
+      <Equipment key={params} />
       <div className="split">
         <Panel
           title="Sensor trends"
@@ -196,6 +198,8 @@ export function Profile() {
           ),
         )}
       </div>
+      {tab === 0 && <MachineView r={r} />}
+      {tab === 6 && <PartView model={r.model} />}
       {tab === 0 && (
         <Panel title="Recorded condition">
           <Facts row={r} />

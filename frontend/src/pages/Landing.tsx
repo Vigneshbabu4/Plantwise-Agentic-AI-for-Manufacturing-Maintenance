@@ -202,7 +202,7 @@ export default function Landing() {
               </Link>
               <Link className="pw-secondary" to="/chat">
                 <ScanSearch />
-                Ask Plantwise
+                Ask PlantBot
               </Link>
             </div>
             <div className="pw-hint">

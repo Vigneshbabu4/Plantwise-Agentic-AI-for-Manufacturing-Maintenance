@@ -331,7 +331,7 @@ export function ManagerChat() {
               <div className="question">{m.question}</div>
               <div className="reply">
                 <small>
-                  Plantwise · {m.source} · {m.as_of} {m.plant}
+                  PlantBot · {m.source} · {m.as_of} {m.plant}
                 </small>
                 {m.answer}
                 {m.plan?.map((r: Row) => (
