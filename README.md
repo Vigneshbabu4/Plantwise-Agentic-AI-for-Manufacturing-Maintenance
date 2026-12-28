@@ -4,6 +4,26 @@ Local manufacturing maintenance intelligence for a historical simulation, 21 Jun
 
 G. Vignesh Babu · P. Annapurna · M. Yatheesh Chandra
 
+## Application screenshots
+
+### Landing page
+
+![Plantwise landing page with a robotic arm, conveyor and links to the dashboard and PlantBot](docs/screenshots/landing.png)
+
+### Dashboard
+
+![Dashboard showing maintenance priorities, downtime, spare part alerts and machine health across three plants](docs/screenshots/dashboard.png)
+
+### 3D plant layout
+
+![Plant A in the interactive factory view with ten machines and their risk levels](docs/screenshots/plant-layout.png)
+
+Select a machine ID to open its profile. The layout is illustrative. Red indicates high risk, amber indicates medium risk and green indicates low risk.
+
+### PlantBot
+
+![PlantBot identifies high-risk machines by plant and explains how many spare parts are reserved and available](docs/screenshots/plantbot.png)
+
 ## Start on this laptop
 
 Open two PowerShell terminals in the project root. Start the backend in the first terminal using the installed Python environment.
